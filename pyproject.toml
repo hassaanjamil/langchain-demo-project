@@ -1,7 +1,7 @@
 [project]
 name = "lh-be-ai"
 version = "0.1.0"
-description = "Add your description here"
+description = "LH AI agents project, serving various workflows AI automation through AI agents built using LangChain."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
