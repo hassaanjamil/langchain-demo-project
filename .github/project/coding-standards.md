@@ -1,6 +1,6 @@
 # Multi-Agent Engineering Standards (LangGraph + AWS AgentCore)
 
-You are building a modular, production-grade multi-agent system in Python 3.11+ using LangChain, LangGraph, AWS Bedrock AgentCore, LangSmith, and Langfuse. Strictly follow these architectural, coding, and observability rules.
+You are building a modular, production-grade multi-agent system in Python 3.12+ using LangChain, LangGraph, AWS Bedrock AgentCore, LangSmith, and Langfuse. Strictly follow these architectural, coding, and observability rules.
 
 ## 1. Repository & Modularity Architecture
 
@@ -45,7 +45,7 @@ Enforce strict separation between graph orchestration, sub-agent logic, tools, s
 
 ## 5. Python Code Quality & Testing Standards
 
-- **Typing & Linting**: Strict Python 3.11+ type hints everywhere (`mypy --strict` / `pyright` compliant). Format and lint with `ruff`.
+- **Typing & Linting**: Strict Python 3.12+ type hints everywhere (`mypy --strict` / `pyright` compliant). Format and lint with `ruff`.
 - **Dependency Pinning**: Manage dependencies via `pyproject.toml` (`uv` compatible), keeping `langchain`, `langgraph`, `langchain-aws`, `langgraph-checkpoint-aws`, `bedrock-agentcore`, and `langfuse` explicitly version-constrained.
 - **Testability**:
   - Unit test every sub-agent graph independently using `MemorySaver()` and mocked chat models (`GenericFakeChatModel`) without requiring AWS credentials.

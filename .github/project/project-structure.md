@@ -1,6 +1,6 @@
 # Project Architecture & Coding Agent Specification
 
-**Stack:** Python 3.11+, `uv`, LangChain, LangGraph, AWS Bedrock AgentCore, LangSmith, Langfuse (OTEL)
+**Stack:** Python 3.12+, `uv`, LangChain, LangGraph, AWS Bedrock AgentCore, LangSmith, Langfuse (OTEL)
 
 ## 1. Core Architectural Principles
 
@@ -164,7 +164,7 @@ Root `langgraph.json` must register both the root supervisor and individual work
 [project]
 name = "multi-agent-system"
 version = "0.1.0"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "langchain>=0.3.0",
     "langchain-aws>=0.2.0",

@@ -1,6 +1,6 @@
 # Deployment & Infrastructure Guidelines: Modular Multi-Agent System
 
-**Stack:** Python 3.11+ | LangChain & LangGraph | AWS Bedrock AgentCore | Langfuse & LangSmith
+**Stack:** Python 3.12+ | LangChain & LangGraph | AWS Bedrock AgentCore | Langfuse & LangSmith
 
 ---
 

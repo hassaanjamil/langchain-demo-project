@@ -2,7 +2,7 @@
 
 ## 1. Runtime & Tooling Standards
 
-- **Python Version:** `>=3.11,<3.14` (Python 3.10 is dropped by modern `langchain-core` v1.8+ packages).
+- **Python Version:** `>=3.12,<3.14` (Python 3.10 is dropped by modern `langchain-core` v1.8+ packages).
 - **Package & Project Manager:** `uv` (preferred) with `pyproject.toml` and `uv.lock`.
 - **Deployment CLI:** Official AWS AgentCore CLI (`npm install -g @aws/agentcore`) for packaging and deploying to Bedrock AgentCore Runtime (do not use the deprecated `bedrock-agentcore-starter-toolkit` CLI).
 
@@ -12,7 +12,7 @@
 [project]
 name = "modular-multi-agent-system"
 version = "0.1.0"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     # --- Agent Orchestration & Core ---
     "langgraph>=1.2.0",              # Stateful multi-agent graph runtime, subgraphs, interrupts
