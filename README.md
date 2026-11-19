@@ -6,14 +6,14 @@ Backend AI agents for the LH platform. The project builds a modular, multi-agent
 
 ## Technology Stack
 
-| Area | Technology |
-| --- | --- |
-| Language | Python `>=3.12,<3.14` (see [.python-version](.python-version)) |
-| Package manager | [uv](https://docs.astral.sh/uv/) with `pyproject.toml` and `uv.lock` |
-| Agent orchestration | LangGraph `>=1.2.22`, LangChain `>=1.5.1`, langchain-openai `>=1.8.2` |
-| Deployment | AWS Bedrock AgentCore (`bedrock-agentcore`), AgentCore CLI (`@aws/agentcore`) |
-| State persistence | `langgraph-checkpoint-postgres`, `psycopg[binary]`, `psycopg-pool` |
-| Observability | LangSmith, Langfuse (OpenTelemetry via `aws-opentelemetry-distro`, `opentelemetry-instrumentation-langchain`) |
+| Area                | Technology                                                                                                    |
+| ------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Language            | Python `>=3.12,<3.14` (see [.python-version](.python-version))                                                |
+| Package manager     | [uv](https://docs.astral.sh/uv/) with `pyproject.toml` and `uv.lock`                                          |
+| Agent orchestration | LangGraph `>=1.2.22`, LangChain `>=1.5.1`, langchain-openai `>=1.8.2`                                         |
+| Deployment          | AWS Bedrock AgentCore (`bedrock-agentcore`), AgentCore CLI (`@aws/agentcore`)                                 |
+| State persistence   | `langgraph-checkpoint-postgres`, `psycopg[binary]`, `psycopg-pool`                                            |
+| Observability       | LangSmith, Langfuse (OpenTelemetry via `aws-opentelemetry-distro`, `opentelemetry-instrumentation-langchain`) |
 
 Dependencies are declared in [pyproject.toml](pyproject.toml).
 
@@ -115,11 +115,11 @@ Never commit `.env`. The [.gitignore](.gitignore) excludes `.env*` except `.env.
 
 Tests are split into three tiers under `tests/`:
 
-| Tier | Location | Scope |
-| --- | --- | --- |
-| Unit | `tests/unit/` | Offline and deterministic. Uses fake chat models and `InMemorySaver`. |
-| Integration | `tests/integration/` | Live model, AgentCore HTTP, and observability checks. |
-| End-to-end | `tests/e2e/` | Multi-turn trajectories and evaluations. |
+| Tier        | Location             | Scope                                                                 |
+| ----------- | -------------------- | --------------------------------------------------------------------- |
+| Unit        | `tests/unit/`        | Offline and deterministic. Uses fake chat models and `InMemorySaver`. |
+| Integration | `tests/integration/` | Live model, AgentCore HTTP, and observability checks.                 |
+| End-to-end  | `tests/e2e/`         | Multi-turn trajectories and evaluations.                              |
 
 The testing standard requires at least 70% coverage and unit tests for every new node, edge, tool, and AgentCore wrapper:
 
