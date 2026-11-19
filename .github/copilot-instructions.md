@@ -8,12 +8,18 @@ This document provides instructions for configuring and using GitHub Copilot eff
 
 These files provide context for GitHub Copilot to understand the structure, objectives, and scope of the project. They help Copilot generate relevant code suggestions and maintain consistency with the project's conventions and best practices maintain in the `project` directory.
 
-| Description                                                            | File Paths                          |
-| ---------------------------------------------------------------------- | ----------------------------------- |
-| Project Overview                                                       | .github/project/project-overview.md |
-| Tech Stack                                                             | .github/project/tech-stack.md       |
-| Project rules, including both negotiable and non-negotiable guidelines | .github/project/project-rules.md    |
-| Coding Standards                                                       | .github/project/coding-standards.md |
+| Description                                                            | File Paths                                 |
+| ---------------------------------------------------------------------- | ------------------------------------------ |
+| Project Overview and High-Level Objectives                             | .github/project/project-overview.md        |
+| Project Architecture & Coding Agent Specification                      | .github/project/project-structure.md       |
+| Project Technology Stack and Dependencies                              | .github/project/tech-stack.md              |
+| Project Rules, Including Both Negotiable and Non-Negotiable Guidelines | .github/project/project-rules.md           |
+| Project Coding Standards                                               | .github/project/coding-standards.md        |
+| Project Observability and Telemetry Guidelines                         | .github/project/observability-standards.md |
+| Project Security Architecture & Coding Standards                       | .github/project/security.md                |
+| Project Deployment & Infrastructure Guidelines                         | .github/project/deployment-standards.md    |
+| Project Testing & Quality Assurance Guidelines                         | .github/project/testing-standards.md       |
+| Project Release Management & Versioning Guidelines                     | .github/project/release-standards.md       |
 
 ## Non-Negotiable Guidelines
 
