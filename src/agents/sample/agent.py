@@ -2,7 +2,7 @@
 
 Run from the repository root:
 
-    uv run --env-file .env.dev python -m multi_agent_system.agents.sample.agent "your question"
+    uv run --env-file .env.dev python -m agents.sample.agent "your question"
 """
 
 import sys
@@ -10,8 +10,8 @@ from pathlib import Path
 
 from langchain.agents import create_agent
 
-from multi_agent_system.llm import build_claude_haiku
-from multi_agent_system.tools.local_tools import get_current_utc_time
+from llm import build_claude_haiku
+from tools.local_tools import get_current_utc_time
 
 SYSTEM_PROMPT = Path(__file__).with_name("prompts.md").read_text(encoding="utf-8")
 DEFAULT_QUESTION = "What is the current UTC time? Answer in one sentence."

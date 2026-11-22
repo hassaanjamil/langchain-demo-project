@@ -29,7 +29,7 @@ The system follows a supervisor and worker-subgraph pattern:
 AgentCore entrypoint (app/main.py)
         │
         ▼
-Root supervisor graph (src/multi_agent_system/graph.py)
+Root supervisor graph (src/graph.py)
         │
         ├── researcher subgraph (agents/researcher/)
         └── executor subgraph   (agents/executor/)
@@ -66,13 +66,13 @@ Never commit `.env`. The [.gitignore](.gitignore) excludes `.env*` except `.env.
 
 ### Run the sample agent
 
-[src/multi_agent_system/agents/sample/agent.py](src/multi_agent_system/agents/sample/agent.py) is a single LangChain agent that calls Claude Haiku 5.5 (`claude-haiku-5-5`) and has one tool, `get_current_utc_time`. From the repository root:
+[src/agents/sample/agent.py](src/agents/sample/agent.py) is a single LangChain agent that calls Claude Haiku 5.5 (`claude-haiku-5-5`) and has one tool, `get_current_utc_time`. From the repository root:
 
 ```bash
-uv run --env-file .env.dev python -m multi_agent_system.agents.sample.agent "What is the current UTC time?"
+uv run --env-file .env.dev python -m agents.sample.agent "What is the current UTC time?"
 ```
 
-Omit the question to use the default prompt. `uv sync` installs the project from `src/` in editable mode, so `multi_agent_system` is importable without setting `PYTHONPATH`.
+Omit the question to use the default prompt. `uv sync` installs the modules under `src/` in editable mode and `pyproject.toml` sets `src` as the source root, so modules such as `agents` and `llm` are importable without setting `PYTHONPATH`.
 
 ## Project Structure
 
@@ -80,8 +80,8 @@ Omit the question to use the default prompt. `uv sync` installs the project from
 .
 ├── app/                    # AgentCore runtime entrypoint (thin wrapper)
 ├── agentcore/              # AgentCore CLI-managed configuration
-├── src/multi_agent_system/
-│   ├── agents/             # One folder per agent: supervisor, researcher, executor
+├── src/
+│   ├── agents/             # One folder per agent: supervisor, researcher, executor, sample
 │   ├── tools/              # Local tools and MCP client loader
 │   ├── evals/              # Offline evaluation runner
 │   ├── config.py           # Pydantic Settings
