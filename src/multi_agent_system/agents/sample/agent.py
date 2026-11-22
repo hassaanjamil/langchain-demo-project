@@ -2,7 +2,7 @@
 
 Run from the repository root:
 
-    PYTHONPATH=src uv run --env-file .env.dev python -m multi_agent_system.agents.sample.agent "your question"
+    uv run --env-file .env.dev python -m multi_agent_system.agents.sample.agent "your question"
 """
 
 import sys

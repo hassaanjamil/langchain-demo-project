@@ -69,10 +69,10 @@ Never commit `.env`. The [.gitignore](.gitignore) excludes `.env*` except `.env.
 [src/multi_agent_system/agents/sample/agent.py](src/multi_agent_system/agents/sample/agent.py) is a single LangChain agent that calls Claude Haiku 5.5 (`claude-haiku-5-5`) and has one tool, `get_current_utc_time`. From the repository root:
 
 ```bash
-PYTHONPATH=src uv run --env-file .env.dev python -m multi_agent_system.agents.sample.agent "What is the current UTC time?"
+uv run --env-file .env.dev python -m multi_agent_system.agents.sample.agent "What is the current UTC time?"
 ```
 
-Omit the question to use the default prompt. `PYTHONPATH=src` is needed because `src/` is not installed as a package.
+Omit the question to use the default prompt. `uv sync` installs the project from `src/` in editable mode, so `multi_agent_system` is importable without setting `PYTHONPATH`.
 
 ## Project Structure
 
