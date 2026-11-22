@@ -1,6 +1,6 @@
 # Security Architecture & Coding Standards: Modular Multi-Agent System
 
-You are building a modular, production-grade multi-agent system in Python using **LangChain**, **LangGraph**, **LangSmith**, **Langfuse**, and **AWS Bedrock AgentCore**. You MUST enforce the following security rules across every module, agent node, tool, and configuration file you generate.
+You are building a modular, production-grade multi-agent system in Python using **LangChain**, **LangGraph**, **Langfuse**, and **AWS Bedrock AgentCore**. You MUST enforce the following security rules across every module, agent node, tool, and configuration file you generate.
 
 ## 1. Orchestration & Graph Security (LangGraph & LangChain)
 
@@ -22,13 +22,12 @@ You are building a modular, production-grade multi-agent system in Python using 
 - **Session & Identity Propagation:** Propagate end-user OAuth/OIDC claims through **AgentCore Identity** into the LangGraph `RunnableConfig` (`configurable`). Never rely on LLM-generated user IDs for data access.
 - **Policy Enforcement at the Gateway:** Route external tool calls and MCP servers through **AgentCore Gateway** backed by **AgentCore Policy (Cedar)** so authorization is enforced deterministically outside the LLM's reasoning loop.
 - **Memory Isolation & Poisoning Prevention:** Namespace **AgentCore Memory** (and LangGraph `Store`/checkpointers) strictly by authenticated `tenant_id` and `user_id`. Validate and sanitize payloads before writing to long-term memory (`CreateEvent`) to prevent persistent memory poisoning.
-- **Secrets Management:** Never hardcode API keys, LangSmith/Langfuse keys, or AWS credentials. Load all secrets dynamically at runtime from **AWS Secrets Manager** or IAM task roles. Ensure IMDSv2 is enforced.
+- **Secrets Management:** Never hardcode API keys, Langfuse keys, or AWS credentials. Load all secrets dynamically at runtime from **AWS Secrets Manager** or IAM task roles. Ensure IMDSv2 is enforced.
 
-## 4. Observability & PII Redaction (LangSmith & Langfuse)
+## 4. Observability & PII Redaction (Langfuse)
 
 - **Zero-Trust Trace Masking:** Sensitive data (PII, API keys, JWTs, credentials) MUST be redacted in-process before traces leave the application:
   - **Langfuse:** Configure `mask` / `mask_otel_spans` on `LangfuseSpanProcessor` / `CallbackHandler` to scrub PII and secrets from all OpenTelemetry and LangChain spans.
-  - **LangSmith:** Configure `create_anonymizer` on the LangSmith `Client` (or set `LANGSMITH_HIDE_INPUTS`/`LANGSMITH_HIDE_OUTPUTS` for high-compliance flows) so raw secrets and PII are never persisted in trace logs.
 - **Metadata Hygiene:** Never attach bearer tokens, passwords, or raw PII into trace tags, session IDs, or custom metadata dictionaries.
 
 ## 5. Python Code & Dependency Hygiene

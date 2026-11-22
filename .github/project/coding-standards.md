@@ -1,6 +1,6 @@
 # Multi-Agent Engineering Standards (LangGraph + AWS AgentCore)
 
-You are building a modular, production-grade multi-agent system in Python 3.12+ using LangChain, LangGraph, AWS Bedrock AgentCore, LangSmith, and Langfuse. Strictly follow these architectural, coding, and observability rules.
+You are building a modular, production-grade multi-agent system in Python 3.12+ using LangChain, LangGraph, AWS Bedrock AgentCore, and Langfuse. Strictly follow these architectural, coding, and observability rules.
 
 ## 1. Repository & Modularity Architecture
 
@@ -10,7 +10,7 @@ Enforce strict separation between graph orchestration, sub-agent logic, tools, s
 - `src/agents/<agent_name>/`: Self-contained sub-agent modules. Each folder must contain:
   - `graph.py`: Compiles and returns an isolated `StateGraph` (sub-graph) with its own scoped state schema to prevent context bloat across agents.
   - `nodes.py`: Pure async node functions (`async def node_name(state: AgentState, config: RunnableConfig) -> dict:`).
-  - `prompts.py`: System/user prompt templates (fetched from Langfuse/LangSmith prompt management with local fallback constants).
+  - `prompts.py`: System/user prompt templates (fetched from Langfuse prompt management with local fallback constants).
   - `tools.py`: Domain-specific tools for this agent only.
 - `src/orchestrator/`: Top-level supervisor/router graph that composes sub-graphs as nodes or via handoff tools (`Command(goto=..., update=...)`).
 - `src/tools/mcp/`: Model Context Protocol (MCP) and AgentCore Gateway/Browser/CodeInterpreter tool wrappers.
@@ -32,15 +32,14 @@ Enforce strict separation between graph orchestration, sub-agent logic, tools, s
 - **Persistence (Memory)**: Never compile production graphs without a checkpointer. Use `AgentCoreMemorySaver` (short-term turn checkpoints) and `AgentCoreMemoryStore` (long-term cross-session memory) from `langgraph-checkpoint-aws`.
 - **Managed Tool Cleanup**: When using `create_browser_toolkit` or `create_code_interpreter_toolkit` from `langchain_aws.tools`, always wrap execution in `try...finally` to call `await toolkit.cleanup()`.
 
-## 4. Dual Observability (LangSmith & Langfuse on AgentCore)
+## 4. Observability (Langfuse on AgentCore)
 
-- **No Hardcoded Secrets**: Load all keys (`LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST`, `LANGCHAIN_API_KEY`) from environment variables / AWS Secrets Manager.
+- **No Hardcoded Secrets**: Load all keys (`LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL`) from environment variables / AWS Secrets Manager.
 - **OpenTelemetry (OTEL) Conflict Prevention**: AgentCore Runtime runs under `opentelemetry-instrument` (ADOT) by default.
   - When routing primary OTEL traces to **Langfuse** via `/api/public/otel`, configure AgentCore deployment with `disable_otel=True` (or configure the OTLP exporter before initializing any LangChain/LangGraph modules) to prevent duplicate/conflicting trace spans.
 - **Callback Propagation**:
   - Inject Langfuse `CallbackHandler` at the top-level `graph.ainvoke(..., config={"callbacks": [langfuse_handler]})` call—LangGraph automatically propagates callbacks to all child sub-graphs, nodes, and tool calls.
   - Pass `session_id`, `user_id` (`actor_id`), and `tags` (e.g., environment, agent version) into trace metadata on every invocation.
-  - For **LangSmith**, rely on `LANGCHAIN_TRACING_V2=true` and `LANGCHAIN_PROJECT` environment variables; do not manually instantiate duplicate tracers unless running isolated evaluation datasets.
 - **Flushing in Serverless/Container Shutdowns**: Ensure `langfuse_handler.flush()` (or `langfuse.flush()`) is awaited/called before the AgentCore entrypoint returns on short-lived invocations.
 
 ## 5. Python Code Quality & Testing Standards

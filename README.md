@@ -1,6 +1,6 @@
 # lh-be-ai
 
-Backend AI agents for the LH platform. The project builds a modular, multi-agent system with LangGraph, deployed to AWS Bedrock AgentCore and traced with LangSmith and Langfuse.
+Backend AI agents for the LH platform. The project builds a modular, multi-agent system with LangGraph, deployed to AWS Bedrock AgentCore and traced with Langfuse.
 
 > **Status:** Early scaffold. The package layout and placeholder modules are in place. Agent logic, graphs, and the AgentCore entrypoint are not implemented yet.
 
@@ -13,7 +13,7 @@ Backend AI agents for the LH platform. The project builds a modular, multi-agent
 | Agent orchestration | LangGraph `>=1.2.22`, LangChain `>=1.5.1`, langchain-openai `>=1.8.2`                                         |
 | Deployment          | AWS Bedrock AgentCore (`bedrock-agentcore`), AgentCore CLI (`@aws/agentcore`)                                 |
 | State persistence   | `langgraph-checkpoint-postgres`, `psycopg[binary]`, `psycopg-pool`                                            |
-| Observability       | LangSmith, Langfuse (OpenTelemetry via `aws-opentelemetry-distro`, `opentelemetry-instrumentation-langchain`) |
+| Observability       | Langfuse (`langfuse`), OpenTelemetry via `aws-opentelemetry-distro`, `opentelemetry-instrumentation-langchain` |
 
 Dependencies are declared in [pyproject.toml](pyproject.toml).
 
@@ -59,8 +59,7 @@ Copy [.env.template](.env.template) to `.env` and set:
 
 - `CLAUDE_API_KEY`, `CLAUDE_HAIKU_MODEL_ID` (for example `claude-haiku-5-5`), and `ANTHROPIC_API_URL` (for example `https://api.anthropic.com`) for the Claude Haiku model used by the sample agent
 - `AWS_REGION`, and `USE_AGENTCORE_MEMORY` to switch between AgentCore and local memory
-- `LANGSMITH_*` for LangSmith tracing
-- `LANGFUSE_*` for Langfuse tracing
+- `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASE_URL` for Langfuse tracing (tracing is off when the keys are unset)
 
 Never commit `.env`. The [.gitignore](.gitignore) excludes `.env*` except `.env.template`.
 
@@ -87,7 +86,7 @@ Omit the question to use the default prompt. `uv sync` installs the modules unde
 │   ├── config.py           # Pydantic Settings
 │   ├── llm.py              # Chat model factory
 │   ├── memory.py           # Checkpointer and store factory
-│   ├── observability.py    # LangSmith and Langfuse setup
+│   ├── observability.py    # Langfuse callback setup
 │   ├── graph.py            # Root supervisor graph
 │   └── state.py            # Global state schema
 ├── tests/
@@ -104,7 +103,7 @@ Omit the question to use the default prompt. `uv sync` installs the modules unde
 - Each agent is an isolated subgraph with its own state, nodes, and prompts.
 - Shared tools exposed over MCP through `langchain-mcp-adapters` or AgentCore Gateway.
 - Prompts stored in `prompts.md` files, not hardcoded in Python.
-- Dual observability with LangSmith and Langfuse.
+- Observability with Langfuse.
 - Local development with LangGraph Studio (`langgraph dev`).
 
 ## Development Workflow

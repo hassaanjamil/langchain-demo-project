@@ -28,8 +28,7 @@ dependencies = [
     "boto3>=1.35.0",                 # AWS SDK for Bedrock and supporting AWS services
 
     # --- Observability, Tracing & Evals ---
-    "langsmith>=0.14.0",             # LangChain-native tracing, datasets, and evals
-    "langfuse>=4.0.0",               # Open-source LLM observability, prompt registry & scoring
+    "langfuse>=5.2.0",               # Open-source LLM observability, prompt registry & scoring
 
     # --- Validation & Configuration ---
     "pydantic>=2.9.0",               # Structured outputs, state schemas, and tool inputs
@@ -59,10 +58,9 @@ dev = [
 - **Memory & Persistence:** Use `bedrock_agentcore.memory.MemoryClient` for cross-session long-term memory and short-term session events, paired with LangGraph checkpointers (`langgraph-checkpoint`) for graph state durability.
 - **Sandboxed Tools:** Offload code execution or web browsing to `bedrock_agentcore.tools.code_interpreter_client` rather than running local subprocesses.
 
-### Dual Observability (`langsmith` & `langfuse`)
+### Observability (`langfuse`)
 
-- **LangSmith:** Configure via environment variables (`LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`) for zero-code automatic tracing of all LangChain/LangGraph runs.
-- **Langfuse:** Initialize `CallbackHandler` (`from langfuse.langchain import CallbackHandler`) and inject it via `config={"callbacks": [langfuse_handler]}` at the root graph invocation so subgraphs inherit the parent trace. Use `langfuse.propagate_attributes` to attach `session_id`, `user_id`, and agent `tags`.
+- **Langfuse:** Initialize `CallbackHandler` (`from langfuse.langchain import CallbackHandler`) and inject it via `config={"callbacks": [langfuse_handler]}` at the root graph invocation so subgraphs inherit the parent trace. Use `langfuse.propagate_attributes` to attach `session_id`, `user_id`, and agent `tags`. Configure with `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASE_URL`.
 
 ## 4. Required Environment Variables (`.env.example`)
 
@@ -70,13 +68,8 @@ dev = [
 # AWS & Bedrock
 AWS_REGION=us-east-1
 
-# LangSmith
-LANGSMITH_TRACING=true
-LANGSMITH_API_KEY=lsv2_pt_...
-LANGSMITH_PROJECT=modular-multi-agent
-
 # Langfuse
 LANGFUSE_PUBLIC_KEY=pk-lf-...
 LANGFUSE_SECRET_KEY=sk-lf-...
-LANGFUSE_HOST=https://cloud.langfuse.com
+LANGFUSE_BASE_URL=https://cloud.langfuse.com
 ```

@@ -10,6 +10,7 @@ dependencies = [
     "langchain>=1.5.1",
     "langchain-anthropic>=1.7.12",
     "langchain-openai>=1.8.2",
+    "langfuse>=5.2.0",
     "langgraph>=1.2.22",
     "langgraph-checkpoint-postgres>=3.2.1",
     "opentelemetry-instrumentation-langchain>=0.63.1",
