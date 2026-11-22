@@ -8,6 +8,7 @@ dependencies = [
     "aws-opentelemetry-distro>=0.22.0",
     "bedrock-agentcore>=1.26.0",
     "langchain>=1.5.1",
+    "langchain-anthropic>=1.7.12",
     "langchain-openai>=1.8.2",
     "langgraph>=1.2.22",
     "langgraph-checkpoint-postgres>=3.2.1",

@@ -57,11 +57,22 @@ cp .env.template .env   # then fill in your keys
 
 Copy [.env.template](.env.template) to `.env` and set:
 
+- `CLAUDE_API_KEY`, `CLAUDE_HAIKU_MODEL_ID` (for example `claude-haiku-5-5`), and `ANTHROPIC_API_URL` (for example `https://api.anthropic.com`) for the Claude Haiku model used by the sample agent
 - `AWS_REGION`, and `USE_AGENTCORE_MEMORY` to switch between AgentCore and local memory
 - `LANGSMITH_*` for LangSmith tracing
 - `LANGFUSE_*` for Langfuse tracing
 
 Never commit `.env`. The [.gitignore](.gitignore) excludes `.env*` except `.env.template`.
+
+### Run the sample agent
+
+[src/multi_agent_system/agents/sample/agent.py](src/multi_agent_system/agents/sample/agent.py) is a single LangChain agent that calls Claude Haiku 5.5 (`claude-haiku-5-5`) and has one tool, `get_current_utc_time`. From the repository root:
+
+```bash
+PYTHONPATH=src uv run --env-file .env.dev python -m multi_agent_system.agents.sample.agent "What is the current UTC time?"
+```
+
+Omit the question to use the default prompt. `PYTHONPATH=src` is needed because `src/` is not installed as a package.
 
 ## Project Structure
 
