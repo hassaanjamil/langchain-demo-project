@@ -6,6 +6,15 @@ from langchain_anthropic import ChatAnthropic
 
 
 def _required_env(name: str) -> str:
+    """Retrieve the value of an environment variable, raising an error if it is not set.
+    
+    Args:
+        name (str): The name of the environment variable to retrieve.
+    Returns:
+        str: The value of the environment variable.
+    Raises:
+        RuntimeError: If the environment variable is not set.
+    """
     value = os.environ.get(name)
     if not value:
         raise RuntimeError(
