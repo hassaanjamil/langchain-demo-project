@@ -1,6 +1,6 @@
 # Project Architecture & Coding Agent Specification
 
-**Stack:** Python 3.12+, `uv`, LangChain, LangGraph, AWS Bedrock AgentCore, LangSmith, Langfuse (OTEL)
+**Stack:** Python 3.12+, `uv`, LangChain, LangGraph, AWS Bedrock AgentCore, Langfuse (OTEL)
 
 ## 1. Core Architectural Principles
 
@@ -12,9 +12,8 @@
    - Subgraphs communicate with the root supervisor via typed state mapping or LangGraph `Command` handoffs.
 3. **Dual-Compatible Local & Cloud Execution:**
    - Every compiled graph must run locally via `langgraph dev` (LangGraph Studio) AND in production via `agentcore deploy` without code changes.
-4. **Dual Observability (LangSmith + Langfuse):**
-   - **LangSmith** is configured via standard `LANGSMITH_*` environment variables (automatic callback tracing).
-   - **Langfuse** ingests OpenTelemetry (OTEL) spans via its `/api/public/otel` endpoint using `aws-opentelemetry-distro` + `opentelemetry-instrumentation-langchain` (or `langfuse.langchain.CallbackHandler` when `disable_otel=True` is set on AgentCore).
+4. **Observability (Langfuse):**
+   - **Langfuse** is wired through `langfuse.langchain.CallbackHandler` for LangChain/LangGraph runs, and ingests OpenTelemetry (OTEL) spans via its `/api/public/otel` endpoint using `aws-opentelemetry-distro` + `opentelemetry-instrumentation-langchain` on AgentCore (when `disable_otel=True` is set on AgentCore).
 
 ---
 
@@ -28,43 +27,45 @@ project-root/
 ├── pyproject.toml                  # Managed by `uv`; declares core, LangGraph, AgentCore, & OTEL deps
 ├── uv.lock                         # Deterministic dependency lockfile
 ├── langgraph.json                  # LangGraph Studio & CLI configuration pointing to compiled graphs
-├── .env.template                   # Template for AWS, Bedrock, LangSmith, and Langfuse keys
+├── .env.template                   # Template for AWS, Bedrock, and Langfuse keys
 ├── agentcore/                      # Managed by `@aws/agentcore` CLI (IaC / CDK / agentcore.json)
 │   └── agentcore.json
 ├── app/                            # AWS Bedrock AgentCore Runtime Entrypoints
 │   └── main.py                     # Thin `BedrockAgentCoreApp` wrapper invoking the root supervisor
-├── src/
-│   └── multi_agent_system/
-│       ├── __init__.py
-│       ├── config.py               # Pydantic Settings (model IDs, AWS region, memory IDs, telemetry flags)
-│       ├── llm.py                  # Centralized `init_chat_model(..., model_provider="bedrock_converse")` factory
-│       ├── observability.py        # OTEL / Langfuse & LangSmith initialization helpers
-│       ├── memory.py               # Checkpointer (`AgentCoreMemorySaver` / `MemorySaver`) & Store factory
-│       ├── state.py                # Global Supervisor `State` (TypedDict + `add_messages` reducer) & Pydantic schemas
-│       ├── graph.py                # Root Supervisor `StateGraph` compiling all worker subgraphs
-│       ├── agents/                 # Modular Domain Sub-Agents (1 folder per specialized agent)
-│       │   ├── supervisor/
-│       │   │   ├── __init__.py
-│       │   │   ├── nodes.py        # Routing & synthesis nodes (returns `Command(goto=...)`)
-│       │   │   └── prompts.md      # System prompt loaded at runtime
-│       │   ├── researcher/         # Example Worker Subgraph 1
-│       │   │   ├── __init__.py
-│       │   │   ├── state.py        # Subgraph-specific private state
-│       │   │   ├── nodes.py        # Agent reasoning & tool execution nodes
-│       │   │   ├── graph.py        # Compiles & exports `researcher_graph`
-│       │   │   └── prompts.md
-│       │   └── executor/           # Example Worker Subgraph 2
-│       │       ├── __init__.py
-│       │       ├── state.py
-│       │       ├── nodes.py
-│       │       ├── graph.py        # Compiles & exports `executor_graph`
-│       │       └── prompts.md
-│       ├── tools/                  # Shared & domain-specific tools
-│       │   ├── __init__.py
-│       │   ├── local_tools.py      # `@tool` decorated Python functions
-│       │   └── mcp_client.py       # AgentCore Gateway / MCP tool loader
-│       └── evals/                  # Offline evaluation datasets & evaluators
-│           └── run_evals.py        # Runs evals against LangSmith & Langfuse datasets
+├── src/                            # Source root (set as the default Python path in pyproject.toml)
+│   ├── config.py                   # Pydantic Settings (model IDs, AWS region, memory IDs, telemetry flags)
+│   ├── llm.py                      # Centralized `init_chat_model(..., model_provider="bedrock_converse")` factory
+│   ├── observability.py            # Langfuse callback and shutdown helpers
+│   ├── memory.py                   # Checkpointer (`AgentCoreMemorySaver` / `MemorySaver`) & Store factory
+│   ├── state.py                    # Global Supervisor `State` (TypedDict + `add_messages` reducer) & Pydantic schemas
+│   ├── graph.py                    # Root Supervisor `StateGraph` compiling all worker subgraphs
+│   ├── agents/                     # Modular Domain Sub-Agents (1 folder per specialized agent)
+│   │   ├── supervisor/
+│   │   │   ├── __init__.py
+│   │   │   ├── nodes.py            # Routing & synthesis nodes (returns `Command(goto=...)`)
+│   │   │   └── prompts.md          # System prompt loaded at runtime
+│   │   ├── researcher/             # Example Worker Subgraph 1
+│   │   │   ├── __init__.py
+│   │   │   ├── state.py            # Subgraph-specific private state
+│   │   │   ├── nodes.py            # Agent reasoning & tool execution nodes
+│   │   │   ├── graph.py            # Compiles & exports `researcher_graph`
+│   │   │   └── prompts.md
+│   │   ├── executor/               # Example Worker Subgraph 2
+│   │   │   ├── __init__.py
+│   │   │   ├── state.py
+│   │   │   ├── nodes.py
+│   │   │   ├── graph.py            # Compiles & exports `executor_graph`
+│   │   │   └── prompts.md
+│   │   └── sample/                 # Single-agent LangChain sample (Claude Haiku 5.5 + one tool)
+│   │       ├── __init__.py
+│   │       ├── agent.py
+│   │       └── prompts.md
+│   ├── tools/                      # Shared & domain-specific tools
+│   │   ├── __init__.py
+│   │   ├── local_tools.py          # `@tool` decorated Python functions
+│   │   └── mcp_client.py           # AgentCore Gateway / MCP tool loader
+│   └── evals/                      # Offline evaluation datasets & evaluators
+│       └── run_evals.py            # Runs evals against Langfuse datasets
 └── tests/
     ├── unit/                       # Mocked LLM unit tests for individual nodes & tools
     └── integration/                # End-to-end subgraph & supervisor state transition tests
@@ -74,19 +75,19 @@ project-root/
 
 ## 3. Implementation Rules for the Coding Agent
 
-### A. LLM & State Initialization (`src/multi_agent_system/llm.py` & `state.py`)
+### A. LLM & State Initialization (`src/llm.py` & `state.py`)
 
 - Always use `langchain.chat_models.init_chat_model` with `model_provider="bedrock_converse"` so tool calling, structured output, and token metadata normalize cleanly across Bedrock models.
 - Define all agent handoff decisions and final responses using **Pydantic v2 `BaseModel`** schemas with `.with_structured_output()`.
 - Keep prompts in `.md` files next to the agent's `nodes.py`—never hardcode multi-line prompts inside Python files.
 
-### B. Subgraph Modularity (`src/multi_agent_system/agents/<name>/`)
+### B. Subgraph Modularity (`src/agents/<name>/`)
 
 - Every worker agent MUST expose a `build_<name>_graph()` function that returns a compiled `CompiledStateGraph`.
 - Worker subgraphs should accept only the subset of state they need and return structured updates back to the parent supervisor state.
 - Use `langgraph.types.Command` for dynamic supervisor-to-worker routing and human-in-the-loop (`interrupt()`) breakpoints.
 
-### C. Memory & Persistence (`src/multi_agent_system/memory.py`)
+### C. Memory & Persistence (`src/memory.py`)
 
 - **Production (AgentCore):** Use `langgraph-checkpoint-aws`:
   - `AgentCoreMemorySaver` for short-term thread/session checkpointing (`thread_id` = AgentCore `session_id`).
@@ -99,8 +100,8 @@ Keep `app/main.py` minimal and strictly responsible for payload parsing, session
 
 ```python
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
-from multi_agent_system.graph import create_root_graph
-from multi_agent_system.observability import init_observability
+from graph import create_root_graph
+from observability import init_observability
 
 init_observability()
 app = BedrockAgentCoreApp()
@@ -133,10 +134,10 @@ if __name__ == "__main__":
     app.run()
 ```
 
-### E. Observability Wiring (`src/multi_agent_system/observability.py`)
+### E. Observability Wiring (`src/observability.py`)
 
-- **LangSmith:** Activated automatically when `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY`, and `LANGSMITH_PROJECT` are present in `.env` / AgentCore runtime environment variables.
-- **Langfuse (via OpenTelemetry):**
+- **Langfuse (callbacks):** Activated when `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` are set in `.env` / AgentCore runtime environment variables. Pass `langfuse_callbacks()` as `config={"callbacks": ...}` at the root invocation, and call `shutdown_langfuse()` before short-lived processes exit.
+- **Langfuse (via OpenTelemetry, AgentCore):**
   - Include `aws-opentelemetry-distro` and `opentelemetry-instrumentation-langchain` in `pyproject.toml`.
   - When deploying to AgentCore with Langfuse, configure OTEL exporter variables (`OTEL_EXPORTER_OTLP_ENDPOINT="https://langfuse.com"`, `OTEL_EXPORTER_OTLP_HEADERS="Authorization=Basic <base64(pk:sk)>"`) and set `disable_otel=True` in the AgentCore runtime config if routing exclusively to Langfuse instead of CloudWatch.
 
@@ -148,9 +149,9 @@ Root `langgraph.json` must register both the root supervisor and individual work
 {
   "dependencies": ["."],
   "graphs": {
-    "supervisor": "./src/multi_agent_system/graph.py:studio_graph",
-    "researcher": "./src/multi_agent_system/agents/researcher/graph.py:studio_graph",
-    "executor": "./src/multi_agent_system/agents/executor/graph.py:studio_graph"
+    "supervisor": "./src/graph.py:studio_graph",
+    "researcher": "./src/agents/researcher/graph.py:studio_graph",
+    "executor": "./src/agents/executor/graph.py:studio_graph"
   },
   "env": ".env"
 }
@@ -170,8 +171,7 @@ dependencies = [
     "langchain-aws>=0.2.0",
     "langgraph>=0.3.0",
     "langgraph-checkpoint-aws>=0.1.0",
-    "langsmith>=0.3.0",
-    "langfuse>=3.0.0",
+    "langfuse>=5.2.0",
     "bedrock-agentcore>=0.1.0",
     "aws-opentelemetry-distro>=0.18.0",
     "opentelemetry-instrumentation-langchain>=0.55.0",
@@ -183,6 +183,6 @@ dependencies = [
 
 When instructed to add a new specialized agent `<agent_name>`:
 
-1. Create `src/multi_agent_system/agents/<agent_name>/` with `state.py`, `prompts.md`, `nodes.py`, and `graph.py`.
+1. Create `src/agents/<agent_name>/` with `state.py`, `prompts.md`, `nodes.py`, and `graph.py`.
 2. Export both `build_<agent_name>_graph()` (for parent graph composition) and `studio_graph` (for `langgraph.json`).
 3. Register `<agent_name>` in `langgraph.json`.

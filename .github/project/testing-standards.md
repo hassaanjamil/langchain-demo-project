@@ -1,6 +1,6 @@
 # Multi-Agent Testing Standards & Guidelines
 
-You are building a modular, multi-agent Python system using **LangChain**, **LangGraph**, **LangSmith**, **Langfuse**, and **AWS Bedrock AgentCore**. Every new feature, agent node, tool, or graph update MUST adhere to the testing architecture below.
+You are building a modular, multi-agent Python system using **LangChain**, **LangGraph**, **Langfuse**, and **AWS Bedrock AgentCore**. Every new feature, agent node, tool, or graph update MUST adhere to the testing architecture below.
 
 ---
 
@@ -26,7 +26,7 @@ tests/
 ├── integration/                # Live API & service boundary tests (@pytest.mark.integration)
 │   ├── test_llm_tool_calls.py  # Live model tool-calling & structured output checks
 │   ├── test_agentcore_http.py  # Local BedrockAgentCoreApp `/invocations` & session tests
-│   └── test_observability.py   # LangSmith & Langfuse trace/callback verification
+│   └── test_observability.py   # Langfuse trace/callback verification
 └── e2e/                        # Multi-turn trajectories & LLM-as-judge evals (@pytest.mark.e2e)
     └── test_multi_agent_evals.py
 ```
@@ -38,7 +38,7 @@ Configure `pyproject.toml`:
 asyncio_mode = "auto"
 markers = [
     "unit: Fast offline tests using deterministic mocks and fakes",
-    "integration: Live API calls to LLMs, AgentCore runtime, LangSmith, or Langfuse",
+    "integration: Live API calls to LLMs, AgentCore runtime, or Langfuse",
     "e2e: End-to-end multi-agent trajectory and LLM-as-judge evaluations",
 ]
 addopts = "--cov=src --cov-report=term-missing --cov-fail-under=70 -m 'not integration and not e2e'"
@@ -64,14 +64,13 @@ addopts = "--cov=src --cov-report=term-missing --cov-fail-under=70 -m 'not integ
 - **Cost & Latency Control:** Use fast, low-cost models (e.g., `gemini-3.1-flash-lite` or Haiku-class models) with `max_tokens=256` to verify tool-calling syntax and Pydantic structured outputs.
 - **HTTP Replay (Optional):** Use `pytest-recording` (`@pytest.mark.vcr()`) to record and replay deterministic HTTP cassettes for external third-party APIs.
 - **AgentCore Local Runtime:** Start the local server (`uv run main.py`) or use an async HTTP client (`httpx.AsyncClient`) to test `POST /invocations` with `X-Amzn-Bedrock-AgentCore-Runtime-Session-Id` headers and validate JSON/streaming responses.
-- **Observability Hooks:** Verify that Langfuse (`CallbackHandler` / OpenTelemetry spans) and LangSmith tracing initialize without blocking execution or leaking credentials, using dry-run/test projects.
+- **Observability Hooks:** Verify that Langfuse (`CallbackHandler` / OpenTelemetry spans) initializes without blocking execution or leaking credentials, using dry-run/test projects.
 
 ### Tier 3: End-to-End & Trajectory Evaluations (`tests/e2e/`)
 
 **Goal:** Evaluate multi-agent collaboration, handoffs, and final response quality on realistic multi-turn scenarios.
 
 - **Trajectory Assertions:** Assert on intermediate graph state transitions (`messages`, visited nodes, tool call sequence) rather than brittle exact-string matching on final LLM text.
-- **LangSmith Pytest Integration:** Decorate evaluation tests with `@pytest.mark.langsmith` and log inputs, outputs, reference outputs, and custom feedback scores via `langsmith.testing` (`log_inputs`, `log_outputs`, `log_feedback`).
 - **Langfuse & AgentCore Evaluations:** Attach numeric evaluation scores (e.g., task completion, routing accuracy, faithfulness) to Langfuse traces via `langfuse.score()` or run `bedrock_agentcore_starter_toolkit.Evaluation` against deployed CloudWatch/OpenTelemetry traces in CI.
 
 ---
