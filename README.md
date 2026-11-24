@@ -6,13 +6,13 @@ Backend AI agents for the LH platform. The project builds a modular, multi-agent
 
 ## Technology Stack
 
-| Area                | Technology                                                                                                    |
-| ------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Language            | Python `>=3.12,<3.14` (see [.python-version](.python-version))                                                |
-| Package manager     | [uv](https://docs.astral.sh/uv/) with `pyproject.toml` and `uv.lock`                                          |
-| Agent orchestration | LangGraph `>=1.2.22`, LangChain `>=1.5.1`, langchain-openai `>=1.8.2`                                         |
-| Deployment          | AWS Bedrock AgentCore (`bedrock-agentcore`), AgentCore CLI (`@aws/agentcore`)                                 |
-| State persistence   | `langgraph-checkpoint-postgres`, `psycopg[binary]`, `psycopg-pool`                                            |
+| Area                | Technology                                                                                                     |
+| ------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Language            | Python `>=3.12,<3.14` (see [.python-version](.python-version))                                                 |
+| Package manager     | [uv](https://docs.astral.sh/uv/) with `pyproject.toml` and `uv.lock`                                           |
+| Agent orchestration | LangGraph `>=1.2.22`, LangChain `>=1.5.1`, langchain-openai `>=1.8.2`                                          |
+| Deployment          | AWS Bedrock AgentCore (`bedrock-agentcore`), AgentCore CLI (`@aws/agentcore`)                                  |
+| State persistence   | `langgraph-checkpoint-postgres`, `psycopg[binary]`, `psycopg-pool`                                             |
 | Observability       | Langfuse (`langfuse`), OpenTelemetry via `aws-opentelemetry-distro`, `opentelemetry-instrumentation-langchain` |
 
 Dependencies are declared in [pyproject.toml](pyproject.toml).
@@ -120,6 +120,8 @@ Omit the question to use the default prompt. `uv sync` installs the modules unde
 - Python code follows [PEP 8](https://peps.python.org/pep-0008/) and docstrings follow [PEP 257](https://peps.python.org/pep-0257/).
 - Document all modules, classes, and functions. Comment only where logic or design decisions need explaining.
 - Do not hardcode secrets, API keys, or multi-line prompts in Python files.
+- Format and lint Python with Ruff: `uv run ruff format .` and `uv run ruff check .`. Python uses 4-space indentation.
+- Format Markdown, JSON, and YAML with Prettier, pinned for consistent output: `npx --yes prettier@3.10.1 --write .`. Indentation is 2 spaces (see `.prettierrc.json` and `.editorconfig`).
 - Add dependencies only after they are vetted for security and compatibility.
 - Full rules: [project-rules.md](.github/project/project-rules.md), [coding-standards.md](.github/project/coding-standards.md).
 

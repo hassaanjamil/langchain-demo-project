@@ -34,7 +34,7 @@ def shutdown_langfuse() -> None:
 
     This ensures that any pending telemetry is sent to Langfuse before the process terminates.
     This function should be called at the end of the process lifecycle, especially in short-lived scripts or serverless functions, to guarantee that all traces are properly transmitted to Langfuse.
-    
+
     Note:
         This function is particularly important in environments where the process may terminate abruptly, such as serverless functions or short-lived scripts, to prevent loss of telemetry data.
     """

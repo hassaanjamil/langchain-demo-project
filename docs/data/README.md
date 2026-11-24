@@ -4,12 +4,12 @@ Sample data, reference guides, and scan instructions for the happenings approval
 
 ## Structure
 
-| Path                 | Description                                                                                |
-| -------------------- | ------------------------------------------------------------------------------------------ |
-| `configs/`           | Organisation and approval agent settings: `company.json`, `approval_agent.json`.           |
+| Path                 | Description                                                                                    |
+| -------------------- | ---------------------------------------------------------------------------------------------- |
+| `configs/`           | Organisation and approval agent settings: `company.json`, `approval_agent.json`.               |
 | `sampledata/`        | Sample data: `users.json` (10 users) and `happenings.json` (50 happenings), plus `summary.md`. |
-| `gdpr_references/`   | GDPR reference guides for classifying and redacting image and text content.                |
-| `scan_instructions/` | Instructions for scanning happening images and text before publication.                    |
+| `gdpr_references/`   | GDPR reference guides for classifying and redacting image and text content.                    |
+| `scan_instructions/` | Instructions for scanning happening images and text before publication.                        |
 
 ## Files
 

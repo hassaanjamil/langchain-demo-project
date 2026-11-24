@@ -44,7 +44,7 @@ Enforce strict separation between graph orchestration, sub-agent logic, tools, s
 
 ## 5. Python Code Quality & Testing Standards
 
-- **Typing & Linting**: Strict Python 3.12+ type hints everywhere (`mypy --strict` / `pyright` compliant). Format and lint with `ruff`.
+- **Typing & Linting**: Strict Python 3.12+ type hints everywhere (`mypy --strict` / `pyright` compliant). Format and lint with `ruff` (`uv run ruff format .`, `uv run ruff check .`). Python uses 2-space indentation; Markdown, JSON, and YAML use 2 spaces via Prettier (`.prettierrc.json`, `.editorconfig`).
 - **Dependency Pinning**: Manage dependencies via `pyproject.toml` (`uv` compatible), keeping `langchain`, `langgraph`, `langchain-aws`, `langgraph-checkpoint-aws`, `bedrock-agentcore`, and `langfuse` explicitly version-constrained.
 - **Testability**:
   - Unit test every sub-agent graph independently using `MemorySaver()` and mocked chat models (`GenericFakeChatModel`) without requiring AWS credentials.

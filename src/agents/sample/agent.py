@@ -12,7 +12,8 @@ from pathlib import Path
 
 from langchain.agents import create_agent
 
-from llm import build_claude_haiku
+from llm import build_ai_model
+from agents.sample.types.model import AIModel
 from observability import langfuse_callbacks, shutdown_langfuse
 from tools.local_tools import get_current_utc_time
 
@@ -23,7 +24,7 @@ DEFAULT_QUESTION = "What is the current UTC time? Answer in one sentence."
 def build_sample_agent():
     """Create the sample agent with Claude Haiku 5.5 and its local tools."""
     return create_agent(
-        model=build_claude_haiku(),
+        model=build_ai_model(AIModel.OPENROUTER),
         tools=[get_current_utc_time],
         system_prompt=SYSTEM_PROMPT,
     )

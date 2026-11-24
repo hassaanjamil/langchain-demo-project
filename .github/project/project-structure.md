@@ -112,7 +112,9 @@ graph = create_root_graph(use_agentcore_memory=True)
 @app.entrypoint
 async def invoke(payload: dict, context):
     prompt = payload.get("prompt", "")
-    session_id = getattr(context, "session_id", None) or payload.get("session_id", "default-session")
+    session_id = getattr(context, "session_id", None) or payload.get(
+        "session_id", "default-session"
+    )
     actor_id = payload.get("actor_id", "default-actor")
 
     config = {
@@ -131,6 +133,7 @@ async def invoke(payload: dict, context):
         config=config,
     )
     return {"result": result["messages"][-1].content}
+
 
 if __name__ == "__main__":
     app.run()

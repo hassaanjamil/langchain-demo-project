@@ -40,7 +40,7 @@ dev = [
     "langgraph-cli>=0.4.40",         # Local graph debugging and LangGraph Studio server
     "pytest>=8.0.0",
     "pytest-asyncio>=0.24.0",
-    "ruff>=0.7.0",
+    "ruff>=0.17.6",
 ]
 ```
 
