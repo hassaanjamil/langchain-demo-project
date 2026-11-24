@@ -1,0 +1,28 @@
+{
+  "approval_agent": {
+    "user": {
+      "userExists": true,
+      "userProfileCompletion": true
+    },
+    "happening": {
+      "basicChecks": {
+        "happeningDataSubmitted": true,
+        "minAge": 16,
+        "minParticipants": 2,
+        "dateInFuture": true,
+        "dateRequired": true,
+        "timeRequired": true,
+        "localTimezone": true,
+        "locationRequired": true
+      },
+      "scanChecks": {
+        "scanImageDataSubmitted": true,
+        "scanTextDataSubmitted": true,
+        "scanTitle": true,
+        "scanDescription": true,
+        "scanValidDate": true,
+        "scanValidTime": true
+      }
+    }
+  }
+}
