@@ -1,8 +1,8 @@
-"""Sample agent: Claude Haiku 5.5 with one local tool, run from the command line.
+"""Approval agent: Consuming an LLM to handle approval workflows.
 
 Run from the repository root:
 
-    uv run --env-file .env.dev python -m agents.sample.agent "your question"
+    uv run --env-file .env.dev python -m agents.approval.agent "your question"
 
 Traces are sent to Langfuse when LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY are set.
 """
@@ -12,7 +12,7 @@ from pathlib import Path
 
 from langchain.agents import create_agent
 
-from agents.sample.types.model import AIModel
+from agents.approval.pydantic.model import AIModel
 from llm import build_ai_model
 from observability import langfuse_callbacks, shutdown_langfuse
 from tools.local_tools import get_current_utc_time
@@ -22,7 +22,7 @@ DEFAULT_QUESTION = "What is the current UTC time? Answer in one sentence."
 
 
 def build_sample_agent():
-    """Create the sample agent with Claude Haiku 5.5 and its local tools."""
+    """Create the approval agent with the configured LLM and its local tools."""
     return create_agent(
         model=build_ai_model(AIModel.OPENROUTER),
         tools=[get_current_utc_time],
@@ -31,7 +31,7 @@ def build_sample_agent():
 
 
 def ask(question: str) -> str:
-    """Send one user question to the sample agent and return its final answer text."""
+    """Send one user question to the approval agent and return its final answer text."""
     result = build_sample_agent().invoke(
         {"messages": [{"role": "user", "content": question}]},
         config={"callbacks": langfuse_callbacks()},
