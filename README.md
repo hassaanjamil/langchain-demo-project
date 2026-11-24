@@ -57,18 +57,19 @@ cp .env.template .env   # then fill in your keys
 
 Copy [.env.template](.env.template) to `.env` and set:
 
-- `CLAUDE_API_KEY`, `CLAUDE_HAIKU_MODEL_ID` (for example `claude-haiku-5-5`), and `ANTHROPIC_API_URL` (for example `https://api.anthropic.com`) for the Claude Haiku model used by the sample agent
+- `OPENROUTER_MODEL`, `OPENROUTER_BASE_URL`, and `OPENROUTER_API_KEY` for the OpenRouter model used by the approval agent
+- `CLAUDE_API_KEY`, `CLAUDE_HAIKU_MODEL_ID` (for example `claude-haiku-5-5`), and `ANTHROPIC_API_URL` (for example `https://api.anthropic.com`) for the Claude Haiku model
 - `AWS_REGION`, and `USE_AGENTCORE_MEMORY` to switch between AgentCore and local memory
 - `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASE_URL` for Langfuse tracing (tracing is off when the keys are unset)
 
 Never commit `.env`. The [.gitignore](.gitignore) excludes `.env*` except `.env.template`.
 
-### Run the sample agent
+### Run the approval agent
 
-[src/agents/sample/agent.py](src/agents/sample/agent.py) is a single LangChain agent that calls Claude Haiku 5.5 (`claude-haiku-5-5`) and has one tool, `get_current_utc_time`. From the repository root:
+[src/agents/approval/agent.py](src/agents/approval/agent.py) is a single LangChain agent that calls an OpenRouter model and has one tool, `get_current_utc_time`. From the repository root:
 
 ```bash
-uv run --env-file .env.dev python -m agents.sample.agent "What is the current UTC time?"
+uv run --env-file .env.dev python -m agents.approval.agent "What is the current UTC time?"
 ```
 
 Omit the question to use the default prompt. `uv sync` installs the modules under `src/` in editable mode and `pyproject.toml` sets `src` as the source root, so modules such as `agents` and `llm` are importable without setting `PYTHONPATH`.
@@ -82,7 +83,7 @@ Omit the question to use the default prompt. `uv sync` installs the modules unde
 ├── docs/
 │   └── data/               # Sample users, happenings, approval settings, GDPR references, scan guides (see docs/data/README.md)
 ├── src/
-│   ├── agents/             # One folder per agent: supervisor, researcher, executor, sample
+│   ├── agents/             # One folder per agent: supervisor, researcher, executor, approval
 │   ├── tools/              # Local tools and MCP client loader
 │   ├── evals/              # Offline evaluation runner
 │   ├── config.py           # Pydantic Settings

@@ -5,7 +5,7 @@ import os
 from langchain_anthropic import ChatAnthropic
 from langchain_openai import ChatOpenAI
 
-from agents.approval.pydantic.model import AIModel
+from agents.approval.pydantic.types import AIModel
 
 
 def _required_env(name: str) -> str:

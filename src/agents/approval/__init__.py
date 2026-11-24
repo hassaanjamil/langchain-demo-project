@@ -1,1 +1,1 @@
-"""Sample agent package: Claude Haiku 5.5 with local tools."""
+"""Approval agent package: LLM-based approval agent with local tools."""

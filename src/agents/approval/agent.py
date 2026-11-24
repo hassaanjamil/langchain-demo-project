@@ -12,27 +12,29 @@ from pathlib import Path
 
 from langchain.agents import create_agent
 
-from agents.approval.pydantic.model import AIModel
+from agents.approval.pydantic.types import AIModel, DateResponseFormat
 from llm import build_ai_model
 from observability import langfuse_callbacks, shutdown_langfuse
 from tools.local_tools import get_current_utc_time
 
-SYSTEM_PROMPT = Path(__file__).with_name("prompts.md").read_text(encoding="utf-8")
-DEFAULT_QUESTION = "What is the current UTC time? Answer in one sentence."
+PROMPTS_DIR = Path(__file__).parent / "prompts"
+SYSTEM_PROMPT = (PROMPTS_DIR / "system_prompt.md").read_text(encoding="utf-8")
+DEFAULT_QUESTION = (PROMPTS_DIR / "user_prompt.md").read_text(encoding="utf-8")
 
 
-def build_sample_agent():
+def build_approval_agent():
     """Create the approval agent with the configured LLM and its local tools."""
     return create_agent(
         model=build_ai_model(AIModel.OPENROUTER),
         tools=[get_current_utc_time],
         system_prompt=SYSTEM_PROMPT,
+        response_format=DateResponseFormat,
     )
 
 
 def ask(question: str) -> str:
     """Send one user question to the approval agent and return its final answer text."""
-    result = build_sample_agent().invoke(
+    result = build_approval_agent().invoke(
         {"messages": [{"role": "user", "content": question}]},
         config={"callbacks": langfuse_callbacks()},
     )
