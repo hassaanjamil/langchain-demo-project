@@ -15,10 +15,20 @@ run_checks() {
   fi
 
   echo "pre-push: Ruff format check"
-  uv run ruff format --check . || return 1
+  if ! uv run ruff format --check .; then
+    echo "pre-push: formatting files that need it"
+    uv run ruff format . || return 1
+    echo "pre-push: formatted files in the working tree. Review and commit them, then push again."
+    return 1
+  fi
 
   echo "pre-push: Ruff lint check"
-  uv run ruff check . || return 1
+  if ! uv run ruff check .; then
+    echo "pre-push: applying safe Ruff lint fixes"
+    uv run ruff check --fix . || true
+    echo "pre-push: fixed files in the working tree. Review and commit them, then push again."
+    return 1
+  fi
 }
 
 {
