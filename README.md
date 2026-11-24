@@ -96,7 +96,7 @@ Omit the question to use the default prompt. `uv sync` installs the modules unde
 │   ├── unit/               # Offline, deterministic tests
 │   └── integration/        # Tests that call live services
 ├── ARCHITECTURE.md         # Pointer to the architecture specification
-├── .editorconfig           # Editor indentation rules (2 spaces)
+├── .editorconfig           # Editor indentation rules (4 spaces)
 ├── .githooks/              # Git hooks; pre-push runs Ruff checks (enable with `git config core.hooksPath .githooks`)
 ├── .prettierrc.json        # Prettier settings for Markdown, JSON, and YAML
 ├── .prettierignore         # Paths Prettier skips (vendored skills, lock files)
