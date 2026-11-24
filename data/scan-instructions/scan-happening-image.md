@@ -2,13 +2,14 @@
 
 Instructions for scanning image content to avoid inappropriate, personal harmful, or sensitive material sharing to the public audience under GDPR regulations. Ensure that all images are thoroughly reviewed for compliance, and any potentially violating material is flagged or removed before publication. Pay special attention to personally identifiable information (PII), offensive imagery, and any content that could be considered discriminatory or defamatory. Always err on the side of caution and consult legal or compliance teams when in doubt. Implement automated scanning tools where possible, but never rely solely on them; human review is essential to accurately assess context and intent.
 
-## Scanning Guidelines
+## Scanning Guidelines (Non-negotiable)
 
 Key points to focus on during scanning:
 
 - Scan all images for any signs of manipulation, inappropriate content, or context that could lead to misinterpretation or harm.
 - Scan images for any visible PII, offensive symbols, or content that could be considered discriminatory or defamatory.
 - Pay attention to context and intent to accurately assess whether image content could be harmful or inappropriate.
+- Consult [GDPR image type references guide](../references/gdpr-image-type-references.md) to ensure that any visual content associated with the happening is handled in compliance with GDPR regulations.
 - Identify and redact any PII visible in images, such as faces, name tags, addresses, or other identifying features.
 - Flag images that contain hate symbols, explicit sexual content, or graphic violence.
 - Review for any discriminatory imagery based on race, gender, religion, sexual orientation, or disability.
