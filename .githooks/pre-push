@@ -1,0 +1,18 @@
+#!/bin/sh
+# Blocks the push when Ruff format or lint checks fail.
+# Checks only, no auto-fix: fix with `uv run ruff format .` and `uv run ruff check --fix .`, then commit.
+
+set -e
+
+cd "$(git rev-parse --show-toplevel)"
+
+if ! command -v uv >/dev/null 2>&1; then
+  echo "pre-push: uv is not installed or not on PATH; cannot run Ruff checks." >&2
+  exit 1
+fi
+
+echo "pre-push: Ruff format check"
+uv run ruff format --check .
+
+echo "pre-push: Ruff lint check"
+uv run ruff check .

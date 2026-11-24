@@ -4,6 +4,7 @@ import os
 
 from langchain_anthropic import ChatAnthropic
 from langchain_openai import ChatOpenAI
+
 from agents.sample.types.model import AIModel
 
 
@@ -54,6 +55,7 @@ def build_openrouter() -> ChatOpenAI:
         timeout=120,
         max_retries=5,
     )
+
 
 def build_ai_model(id: AIModel) -> ChatAnthropic | ChatOpenAI:
     """Choose and build an AI chat model getting the input parameters as a function argument based on the environment configuration.

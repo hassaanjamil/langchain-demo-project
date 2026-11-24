@@ -12,8 +12,8 @@ from pathlib import Path
 
 from langchain.agents import create_agent
 
-from llm import build_ai_model
 from agents.sample.types.model import AIModel
+from llm import build_ai_model
 from observability import langfuse_callbacks, shutdown_langfuse
 from tools.local_tools import get_current_utc_time
 

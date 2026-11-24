@@ -24,6 +24,10 @@ Follow the `src/` layout managed by `uv` alongside the AgentCore CLI scaffold:
 ```text
 project-root/
 ├── ARCHITECTURE.md                 # This specification (context for coding agents)
+├── .editorconfig                   # Editor indentation rules (2 spaces; 4 for Python)
+├── .githooks/                      # Git hooks; pre-push runs Ruff format and lint checks
+├── .prettierrc.json                # Prettier settings for Markdown, JSON, and YAML
+├── .prettierignore                 # Paths Prettier skips (vendored skills, lock files)
 ├── pyproject.toml                  # Managed by `uv`; declares core, LangGraph, AgentCore, & OTEL deps
 ├── uv.lock                         # Deterministic dependency lockfile
 ├── langgraph.json                  # LangGraph Studio & CLI configuration pointing to compiled graphs
@@ -108,6 +112,7 @@ from observability import init_observability
 init_observability()
 app = BedrockAgentCoreApp()
 graph = create_root_graph(use_agentcore_memory=True)
+
 
 @app.entrypoint
 async def invoke(payload: dict, context):

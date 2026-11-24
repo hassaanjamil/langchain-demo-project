@@ -95,6 +95,10 @@ Omit the question to use the default prompt. `uv sync` installs the modules unde
 │   ├── unit/               # Offline, deterministic tests
 │   └── integration/        # Tests that call live services
 ├── ARCHITECTURE.md         # Pointer to the architecture specification
+├── .editorconfig           # Editor indentation rules (2 spaces; 4 for Python)
+├── .githooks/              # Git hooks; pre-push runs Ruff checks (enable with `git config core.hooksPath .githooks`)
+├── .prettierrc.json        # Prettier settings for Markdown, JSON, and YAML
+├── .prettierignore         # Paths Prettier skips (vendored skills, lock files)
 ├── main.py
 └── pyproject.toml
 ```
@@ -113,6 +117,7 @@ Omit the question to use the default prompt. `uv sync` installs the modules unde
 - Branch from `develop` and open pull requests back into `develop`.
 - Commit messages follow the `type(scope): summary` pattern used in the existing history, for example `feat(config): ...` and `docs(context): ...`.
 - Keep `uv.lock` committed and in sync with `pyproject.toml`.
+- Enable the pre-push hook once per clone with `git config core.hooksPath .githooks`. Before each push it runs `uv run ruff format --check .` and `uv run ruff check .` and blocks the push on failure. Fix with `uv run ruff format .` and `uv run ruff check --fix .`, then commit.
 - Put graph topology changes, prompt changes, and infrastructure changes in separate changes.
 
 ## Coding Standards
