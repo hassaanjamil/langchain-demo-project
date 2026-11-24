@@ -1,5 +1,6 @@
 {
   "editor.formatOnSave": true,
+  "editor.detectIndentation": false,
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.formatOnSave": true,
