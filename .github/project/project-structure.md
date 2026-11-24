@@ -31,7 +31,7 @@ project-root/
 ├── agentcore/                      # Managed by `@aws/agentcore` CLI (IaC / CDK / agentcore.json)
 │   └── agentcore.json
 ├── docs/
-│   └── data/                       # Sample users, happenings, approval settings, GDPR references, scan guides (see docs/data/README.md)
+│   └── data/                       # Sample users, happenings data, approval settings, GDPR references, scan guides (see docs/data/README.md)
 ├── app/                            # AWS Bedrock AgentCore Runtime Entrypoints
 │   └── main.py                     # Thin `BedrockAgentCoreApp` wrapper invoking the root supervisor
 ├── src/                            # Source root (set as the default Python path in pyproject.toml)

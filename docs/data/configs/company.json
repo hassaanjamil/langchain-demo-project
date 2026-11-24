@@ -1,0 +1,11 @@
+{
+  "org_name": "Local Happinez",
+  "description": "Platform empowering local communities and initiatives to share and discover happenings to ensure community sustainability.",
+  "contact_email": "support@localhappinez.com",
+  "website": "https://www.localhappinez.com",
+  "repository": "lh-be-ai",
+  "purpose": "To facilitate the autonomous data processing for the various workflows",
+  "agent_happening_approval": {
+    "enabled": true
+  }
+}
