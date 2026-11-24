@@ -1,6 +1,6 @@
 # Data
 
-Sample data and reference material for the happenings approval agents.
+Sample data, reference guides, and scan instructions for the happenings approval agents.
 
 ## Structure
 
@@ -12,8 +12,6 @@ Sample data and reference material for the happenings approval agents.
 | `happenings.json`     | 50 sample happenings matching the Prisma `Happening` model, submitted by the sample users. |
 | `references/`         | GDPR reference guides for classifying and redacting image and text content.                |
 | `scan-instructions/`  | Instructions for scanning happening images and text before publication.                    |
-| `evals/`              | Evaluation datasets (currently empty).                                                     |
-| `security/`           | Security-related data (currently empty).                                                   |
 
 ## Files
 
@@ -25,5 +23,3 @@ Sample data and reference material for the happenings approval agents.
 - **`references/gdpr-text-type-references.md`**: Text PII and special category data, with entity tags and redaction rules.
 - **`scan-instructions/scan-happening-image.md`**: Guidelines for scanning happening images.
 - **`scan-instructions/scan-happening-text.md`**: Guidelines for scanning happening text fields such as `title`, `description`, and `address`.
-
-Empty directories are not tracked by git, so `evals/` and `security/` will need a file before they are committed.
