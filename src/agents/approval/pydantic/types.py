@@ -52,4 +52,3 @@ class AgentResponse(BaseModel):
     status: ResponseEnum = Field(description="Happening status being decided by LLM")
     happening_id: str = Field(description="Happening id")
     user_id: str = Field(description="Happening steward id")
-
