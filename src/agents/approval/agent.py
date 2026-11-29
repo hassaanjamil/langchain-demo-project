@@ -16,7 +16,7 @@ from llm import build_ai_model
 from observability import langfuse_callbacks, shutdown_langfuse
 from utils.file import load_data
 
-# ROOT_DIR = Path(__file__).resolve().parents[3] / "docs" / "sampledata"
+# ROOT_DIR = Path(__file__).resolve().parents[3] / "docs" / "data"
 # # Happening json data object count
 # HAPPENING_DATA = load_data(ROOT_DIR / "happenings.json")
 # USER_DATA = load_data(ROOT_DIR / "users.json")

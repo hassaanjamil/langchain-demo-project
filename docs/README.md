@@ -4,14 +4,14 @@ This directory contains approval-agent configuration and sample data, scanning a
 
 ## Directory contents
 
-| Directory                                  | Contents                                                                                                                                                                                            |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`configs/`](configs/)                     | [`company.json`](configs/company.json) describes the organisation; [`approval_agent.json`](configs/approval_agent.json) configures the approval agent.                                              |
-| [`policies/`](policies/)                   | [`gdpr_image_policy.md`](policies/gdpr_image_policy.md) covers image classification and redaction; [`gdpr_text_policy.md`](policies/gdpr_text_policy.md) covers text PII and special-category data. |
-| [`harness/`](harness/)                     | [`APPROVAL.md`](harness/APPROVAL.md) describes approval-agent goals, requirements, and planning context.                                                                                            |
-| [`project_context/`](project_context/)     | Project overview, architecture, technology, coding, security, testing, observability, deployment, release, and project rules for contributors and coding agents. See the document index below.      |
-| [`sampledata/`](sampledata/)               | [`users.json`](sampledata/users.json) and [`happenings.json`](sampledata/happenings.json) provide sample records; [`summary.md`](sampledata/summary.md) describes their contents and test cases.    |
-| [`scan_instructions/`](scan_instructions/) | [`scan_happening_image.md`](scan_instructions/scan_happening_image.md) and [`scan_happening_text.md`](scan_instructions/scan_happening_text.md) guide image and text scanning.                      |
+| Directory                              | Contents                                                                                                                                                                                            |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`configs/`](configs/)                 | [`company.json`](configs/company.json) describes the organisation; [`approval_agent.json`](configs/approval_agent.json) configures the approval agent.                                              |
+| [`policies/`](policies/)               | [`gdpr_image_policy.md`](policies/gdpr_image_policy.md) covers image classification and redaction; [`gdpr_text_policy.md`](policies/gdpr_text_policy.md) covers text PII and special-category data. |
+| [`harness/`](harness/)                 | [`APPROVAL.md`](harness/APPROVAL.md) describes approval-agent goals, requirements, and planning context.                                                                                            |
+| [`project_context/`](project_context/) | Project overview, architecture, technology, coding, security, testing, observability, deployment, release, and project rules for contributors and coding agents. See the document index below.      |
+| [`data/`](data/)                       | [`users.json`](data/users.json) and [`happenings.json`](data/happenings.json) provide sample records; [`summary.md`](data/summary.md) describes their contents and test cases.                      |
+| [`instructions/`](instructions/)       | [`image.md`](instructions/image.md) and [`text.md`](instructions/text.md) guide image and text scanning.                                                                                            |
 
 ## Project context documents
 

@@ -36,8 +36,8 @@ project-root/
 │   ├── configs/                   # Company and approval-agent configuration
 │   ├── policies/           # GDPR classification and redaction references
 │   ├── harness/                   # Approval-agent harness documentation
-│   ├── sampledata/                # Sample users, happenings, and summary
-│   └── scan_instructions/         # Happening text and image scan guides
+│   ├── data/                # Sample users, happenings, and summary
+│   └── instructions/         # Happening text and image scan guides
 ├── src/
 │   ├── agents/approval/
 │   │   ├── configs/state.py       # Approval-agent state scaffold
