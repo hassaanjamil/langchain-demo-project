@@ -27,16 +27,17 @@ The tree below reflects the current checkout. Scaffold files are marked explicit
 
 ```text
 project-root/
-├── .github/project/               # Project context, standards, and this specification
-├── agentcore/                      # AgentCore CLI scaffold (.gitkeep)
+├── docs/project_context/               # GitHub Copilot configuration and workflow files
+├── agentcore/                     # AgentCore CLI scaffold (.gitkeep)
 ├── app/
 │   └── main.py                    # AgentCore runtime scaffold
 ├── docs/
+│   ├── project_context/           # Project context, standards, and specifications
 │   ├── configs/                   # Company and approval-agent configuration
 │   ├── gdpr_references/           # GDPR classification and redaction references
 │   ├── harness/                   # Approval-agent harness documentation
 │   ├── sampledata/                # Sample users, happenings, and summary
-│   └── scan_instructions/        # Happening text and image scan guides
+│   └── scan_instructions/         # Happening text and image scan guides
 ├── src/
 │   ├── agents/approval/
 │   │   ├── configs/state.py       # Approval-agent state scaffold
@@ -59,8 +60,8 @@ project-root/
 ├── pyproject.toml
 └── uv.lock
 └── tests/
-    ├── unit/                       # Mocked LLM unit tests for individual nodes & tools
-    └── integration/                # End-to-end subgraph & supervisor state transition tests
+    ├── unit/                      # Mocked LLM unit tests for individual nodes & tools
+    └── integration/               # End-to-end subgraph & supervisor state transition tests
 ```
 
 ---

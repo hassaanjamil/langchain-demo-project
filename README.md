@@ -21,7 +21,7 @@ Dependencies are declared in [pyproject.toml](pyproject.toml).
 
 The current implementation is centered on a single approval agent under `src/agents/approval/`, with shared model, observability, tools, and utility modules under `src/`. The root graph and `app/main.py` are placeholders; supervisor, researcher, and executor agents are not present in the current checkout.
 
-The [project structure specification](.github/project/project-structure.md) documents the current layout and separately describes the target multi-agent architecture.
+The [project structure specification](docs/project_context/project-structure.md) documents the current layout and separately describes the target multi-agent architecture.
 
 ## Getting Started
 
@@ -64,26 +64,26 @@ Omit the question to use the default prompt. `uv sync` installs the modules unde
 
 ```text
 .
-├── .github/project/        # Project context, standards, and architecture guidance
-├── agentcore/              # AgentCore CLI scaffold
-├── app/main.py             # AgentCore entrypoint scaffold
-├── docs/                   # Configs, sample data, GDPR guides, harness docs, and scan instructions
+├── docs/project_context/           # Project context, standards, and architecture guidance
+├── agentcore/                     # AgentCore CLI scaffold
+├── app/main.py                    # AgentCore entrypoint scaffold
+├── docs/                           # Configs, sample data, GDPR guides, harness docs, and scan instructions
 ├── src/
-│   ├── agents/approval/    # Approval agent, prompts, config state, and Pydantic types
-│   ├── evals/              # Evaluation runner
-│   ├── tools/              # Local tools and MCP client
-│   ├── utils/              # Shared utilities, including JSON file loading
-│   ├── config.py           # Application settings
-│   ├── graph.py            # Root graph scaffold
-│   ├── llm.py              # Model construction
-│   ├── memory.py           # Persistence helpers
-│   ├── observability.py    # Langfuse and tracing helpers
-│   └── state.py            # Shared state scaffold
+│   ├── agents/approval/          # Approval agent, prompts, config state, and Pydantic types
+│   ├── evals/                     # Evaluation runner
+│   ├── tools/                     # Local tools and MCP client
+│   ├── utils/                     # Shared utilities, including JSON file loading
+│   ├── config.py                  # Application settings
+│   ├── graph.py                   # Root graph scaffold
+│   ├── llm.py                     # Model construction
+│   ├── memory.py                  # Persistence helpers
+│   ├── observability.py           # Langfuse and tracing helpers
+│   └── state.py                    # Shared state scaffold
 ├── tests/
-│   ├── unit/               # Approval agent and chat tests
-│   └── integration/        # Reserved for integration tests
-├── ARCHITECTURE.md         # Pointer to the architecture specification
-├── main.py                 # Hello-world entrypoint scaffold
+│   ├── unit/                      # Approval agent and chat tests
+│   └── integration/               # Reserved for integration tests
+├── ARCHITECTURE.md                 # Pointer to the architecture specification
+├── main.py                         # Hello-world entrypoint scaffold
 ├── pyproject.toml
 └── uv.lock
 ```
@@ -111,7 +111,7 @@ Omit the question to use the default prompt. `uv sync` installs the modules unde
 - Format and lint Python with Ruff: `uv run ruff format .` and `uv run ruff check .`. Python uses 4-space indentation.
 - Format Markdown, JSON, and YAML with Prettier, pinned for consistent output: `npx --yes prettier@3.10.1 --write .`. Indentation is 2 spaces (see `.prettierrc.json` and `.editorconfig`).
 - Add dependencies only after they are vetted for security and compatibility.
-- Full rules: [project-rules.md](.github/project/project-rules.md), [coding-standards.md](.github/project/coding-standards.md).
+- Full rules: [project-rules.md](docs/project_context/project-rules.md), [coding-standards.md](docs/project_context/coding-standards.md).
 
 ## Testing
 
@@ -129,12 +129,12 @@ The testing standard requires at least 70% coverage and unit tests for every new
 uv run pytest -m unit --cov=src --cov-fail-under=70
 ```
 
-> `pytest` and `pytest-cov` are not yet listed in `pyproject.toml`, so this command needs them added first. See [testing-standards.md](.github/project/testing-standards.md).
+> `pytest` and `pytest-cov` are not yet listed in `pyproject.toml`, so this command needs them added first. See [testing-standards.md](docs/project_context/testing-standards.md).
 
 ## Contributing
 
 1. Create a feature branch from `develop`.
-2. Follow the [coding standards](.github/project/coding-standards.md) and [project rules](.github/project/project-rules.md).
+2. Follow the [coding standards](docs/project_context/coding-standards.md) and [project rules](docs/project_context/project-rules.md).
 3. Add unit tests for any new node, tool, or edge.
 4. Make sure the unit tests pass before opening a pull request.
 

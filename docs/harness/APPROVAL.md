@@ -5,18 +5,15 @@ From the head of happening approvals management, outlining the vision for more r
 ## Where we're heading
 
 Human handlers are going to find it harder to manually review each and every submitted happening manually.
-From now on, the process will follow a more structured and automated workflow, where the agent takes the lead in organizing, reviewing, and deciding on low-risk happenings data (text content and images performing basic recognition and analysis tasks), while human handlers focus on the more complex and high-risk cases that require nuanced judgment and intervention.
-We want the agent to take on the bulk of the routine work, handling low-risk happenings efficiently and accurately, while human handlers are freed to concentrate on the complex, supervision-intensive, and high-risk cases that truly require their expertise and judgment.
+From now on, the process will follow a more structured and automated workflow, where the agent takes the lead in organizing, reviewing, and deciding on low-risk happenings data (text content and images performing basic recognition and analysis tasks), while human handlers focus on the more complex and high-risk cases that require nuanced judgment and intervention. In coming months, we expect the volume and complexity of submissions to increase, necessitating a robust and scalable agent-driven approval system that can adapt to evolving requirements and maintain high accuracy and efficiency.
 
-In the pilot phase (`.github/project/project-structure.md`),
+We want the agent to take on the bulk of the routine work (happening submissions), handling low-risk happenings efficiently and accurately, while human handlers are freed to concentrate on the complex, supervision-intensive, and high-risk cases that truly require their expertise and judgment.
 
-Our claims are going to get harder to decide. From now on, decisions follow the claims manual as well as the policy wording, and over the coming months we expect claims with more documents, more rules to weigh and more to look up. We want the UnderCover Agent to grow into that work: taking on longer jobs, working through them on its own, and dealing with problems without someone stepping in.
-
-In the pilot (`docs/STATUS.md`), our code does much of the organizing. It feeds the agent one claim at a time and gives it the whole policy wording every time, and a claim that fails partway stays stuck in progress. We want the agent to organize its own work instead.
+In the pilot phase (`docs/project_context/project-structure.md`), the agent's capabilities are limited to handling happening submissions in a more controlled and guided manner, with human handlers still playing a significant role in overseeing and intervening in the approval process. The system is designed to gradually increase the agent's autonomy as it proves its reliability and accuracy in managing low-risk happenings.
 
 ## What we want
 
-1. **One run works the whole queue.** We start the agent once and it works every waiting claim, choosing the order itself, then finishes with a short summary for the handlers. For trials we need a way to start a run capped at a number of claims, with the rest left waiting, so a trial on five claims costs little. We still need to be able to run it on one named claim.
+1. **One run works the limited queue items.** We start the agent once and it works every waiting happening submission, choosing the order itself, then finishes with a short summary for the handlers. For trials we need a way to start a run capped at a number of happening submissions, with the rest left waiting, so a trial on five happening submissions costs little. We still need to be able to run it on one named happpening submission.
 
 2. **A to-do list we can watch.** The agent plans its work as a to-do list and keeps it up to date as it goes, with each item to do, in progress, done or left for a handler. The queue page of the dashboard shows the list for the current run, so the team can see what the agent means to do and how far it has got.
 
