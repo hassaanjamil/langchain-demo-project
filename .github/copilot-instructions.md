@@ -24,3 +24,7 @@ These files provide context for GitHub Copilot to understand the structure, obje
 ## Non-Negotiable Guidelines
 
 These are the rules and standards that must be strictly followed as mentioned in the document `docs/project_context/project-rules.md` and cannot be overridden or ignored under any circumstances without explicit approval from the project maintainers.
+
+## Skills
+The following skills are essential for effectively utilizing GitHub Copilot within the project. These skills ensure that developers can leverage Copilot's capabilities to generate accurate, context-aware, and high-quality code suggestions while adhering to the project's standards and guidelines.
+| Skill                                                                 | Description                                                                 |
