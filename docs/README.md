@@ -15,6 +15,7 @@ This directory contains approval-agent configuration and sample data, scanning a
 
 ## Project context documents
 
+- [`CONTEXT.md`](project_context/CONTEXT.md): mandatory index and usage standard for the project-context documents.
 - [`project-overview.md`](project_context/project-overview.md): project goals, scope, and expected outcomes.
 - [`project-structure.md`](project_context/project-structure.md): current repository structure and target architecture.
 - [`tech-stack.md`](project_context/tech-stack.md): technologies, dependencies, and environment configuration.
