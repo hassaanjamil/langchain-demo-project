@@ -80,8 +80,7 @@ Omit the question to use the default prompt. `uv sync` installs the modules unde
 .
 ├── app/                    # AgentCore runtime entrypoint (thin wrapper)
 ├── agentcore/              # AgentCore CLI-managed configuration
-├── docs/
-│   └── data/               # Sample users, happenings, approval settings, GDPR references, scan guides (see docs/data/README.md)
+├── docs/                   # Sample data, approval settings, GDPR references, scan guides (see docs/README.md)
 ├── src/
 │   ├── agents/             # One folder per agent: supervisor, researcher, executor, approval
 │   ├── tools/              # Local tools and MCP client loader

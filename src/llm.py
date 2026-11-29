@@ -4,6 +4,7 @@ import os
 
 from langchain_anthropic import ChatAnthropic
 from langchain_openai import ChatOpenAI
+from openai import OpenAI
 
 from agents.approval.pydantic.types import AIModel
 
@@ -57,7 +58,15 @@ def build_openrouter() -> ChatOpenAI:
     )
 
 
-def build_ai_model(id: AIModel) -> ChatAnthropic | ChatOpenAI:
+def build_openai_anthropic_api_client() -> OpenAI:
+    """Build an OpenAI-compatible client for the Anthropic API."""
+    return OpenAI(
+        api_key=_required_env("CLAUDE_API_KEY"),
+        base_url="https://api.anthropic.com/v1/",
+    )
+
+
+def build_ai_model(id: AIModel) -> ChatAnthropic | ChatOpenAI | OpenAI:
     """Choose and build an AI chat model getting the input parameters as a function argument based on the environment configuration.
 
     Returns:
@@ -70,8 +79,10 @@ def build_ai_model(id: AIModel) -> ChatAnthropic | ChatOpenAI:
         return build_claude()
     elif id == AIModel.OPENROUTER:
         return build_openrouter()
+    elif id == AIModel.OPENAI_ANTHROPIC_CHAT_API:
+        return build_openai_anthropic_api_client()
     else:
         raise RuntimeError(
             f"Unsupported AI model ID: {id}. Supported models are: "
-            f"{AIModel.CLAUDE_HAIKU}, {AIModel.OPENROUTER}."
+            f"{AIModel.CLAUDE_HAIKU}, {AIModel.OPENROUTER}, {AIModel.OPENAI_ANTHROPIC_CHAT_API}."
         )

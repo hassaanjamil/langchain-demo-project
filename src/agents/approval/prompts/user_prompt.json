@@ -1,0 +1,4 @@
+{
+    "role": "system",
+    "content": "Tell me the current local time in UTC timezone. Return the formatted answer as `Current time in UTC: MMMM DD, YYYY HH:MM:SS`."
+}

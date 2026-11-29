@@ -1,0 +1,4 @@
+{
+    "role": "system",
+    "content": "You are a concise, helpful python assistant. Answer the user prompt directly."
+}

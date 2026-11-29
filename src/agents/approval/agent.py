@@ -7,26 +7,37 @@ Run from the repository root:
 Traces are sent to Langfuse when LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY are set.
 """
 
-import sys
 from pathlib import Path
 
-from langchain.agents import create_agent
+from deepagents import create_deep_agent
 
 from agents.approval.pydantic.types import AIModel, DateResponseFormat
 from llm import build_ai_model
 from observability import langfuse_callbacks, shutdown_langfuse
-from tools.local_tools import get_current_utc_time
+from utils.file import load_data
 
 PROMPTS_DIR = Path(__file__).parent / "prompts"
-SYSTEM_PROMPT = (PROMPTS_DIR / "system_prompt.md").read_text(encoding="utf-8")
-DEFAULT_QUESTION = (PROMPTS_DIR / "user_prompt.md").read_text(encoding="utf-8")
+SYSTEM_PROMPT = load_data(PROMPTS_DIR / "system_prompt.json")
+USER_PROMPT = load_data(PROMPTS_DIR / "user_prompt.json")
+
+
+# time_converter = {
+#     "name": "time_converter",
+#     "description": "Gets the current UTC date and time and returns structured UTC fields.",
+#     "system_prompt": (
+#         "Call get_current_utc_time to get the current timestamp. Return its date, "
+#         "time, and timezone as structured fields. Represent date as YYYY-MM-DD "
+#         "and time as HH:MM:SS. Do not guess or alter the timestamp; use UTC."
+#     ),
+#     "tools": [get_current_utc_time],
+#     "response_format": DateResponseFormat,
+# }
 
 
 def build_approval_agent():
     """Create the approval agent with the configured LLM and its local tools."""
-    return create_agent(
-        model=build_ai_model(AIModel.OPENROUTER),
-        tools=[get_current_utc_time],
+    return create_deep_agent(
+        model=build_ai_model(AIModel.CLAUDE),
         system_prompt=SYSTEM_PROMPT,
         response_format=DateResponseFormat,
     )
@@ -38,11 +49,24 @@ def ask(question: str) -> str:
         {"messages": [{"role": "user", "content": question}]},
         config={"callbacks": langfuse_callbacks()},
     )
-    return result["messages"][-1].text
+
+    raw_response = result.get("structured_response")
+    if raw_response is None:
+        raise RuntimeError(
+            "The approval agent did not return structured output from time_converter."
+        )
+    structured_response = DateResponseFormat.model_validate(raw_response)
+
+    return (
+        "Current time in UTC: "
+        f"{structured_response.date.strftime('%B %d, %Y')} "
+        f"{structured_response.time.strftime('%H:%M:%S')}"
+    )
 
 
 if __name__ == "__main__":
     try:
-        print(ask(" ".join(sys.argv[1:]) or DEFAULT_QUESTION))
+        # print(ask(" ".join(sys.argv[1:]) or USER_PROMPT))
+        print(PROMPTS_DIR / "system_prompt.txt")
     finally:
         shutdown_langfuse()
