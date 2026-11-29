@@ -34,7 +34,7 @@ project-root/
 ├── docs/
 │   ├── project_context/           # Project context, standards, and specifications
 │   ├── configs/                   # Company and approval-agent configuration
-│   ├── gdpr_references/           # GDPR classification and redaction references
+│   ├── policies/           # GDPR classification and redaction references
 │   ├── harness/                   # Approval-agent harness documentation
 │   ├── sampledata/                # Sample users, happenings, and summary
 │   └── scan_instructions/         # Happening text and image scan guides

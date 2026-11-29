@@ -9,7 +9,7 @@ Key points to focus on during scanning:
 - Scan all images for any signs of manipulation, inappropriate content, or context that could lead to misinterpretation or harm.
 - Scan images for any visible PII, offensive symbols, or content that could be considered discriminatory or defamatory.
 - Pay attention to context and intent to accurately assess whether image content could be harmful or inappropriate.
-- Consult [GDPR image type references guide](../gdpr_references/gdpr_image_type_references.md) to ensure that any visual content associated with the happening is handled in compliance with GDPR regulations.
+- Consult [GDPR image type references guide](../policies/gdpr_image_policy.md) to ensure that any visual content associated with the happening is handled in compliance with GDPR regulations.
 - Identify and redact any PII visible in images, such as faces, name tags, addresses, or other identifying features.
 - Flag images that contain hate symbols, explicit sexual content, or graphic violence.
 - Review for any discriminatory imagery based on race, gender, religion, sexual orientation, or disability.

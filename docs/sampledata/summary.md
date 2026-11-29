@@ -60,7 +60,7 @@ All 50 happenings meet the limits from the Confluence rulebook:
 
 ## GDPR HIGH-risk test cases
 
-Six happenings have synthetic direct personal identifiers in their `description`. They test the HIGH risk level in [gdpr_text_type_references.md](../gdpr_references/gdpr_text_type_references.md). All values are fictional. Emails use `example.com`, and the ID and phone numbers are made up.
+Six happenings have synthetic direct personal identifiers in their `description`. They test the HIGH risk level in [gdpr_text_policy.md](../policies/gdpr_text_policy.md). All values are fictional. Emails use `example.com`, and the ID and phone numbers are made up.
 
 | Happening | Identifiers in `description`                                   | Expected tags                                                                                 |
 | --------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
