@@ -2,7 +2,7 @@
 
 Backend AI agents for the LH platform. The project builds a modular, multi-agent system with LangGraph, deployed to AWS Bedrock AgentCore and traced with Langfuse.
 
-> **Status:** Early scaffold. The package layout and placeholder modules are in place. Agent logic, graphs, and the AgentCore entrypoint are not implemented yet.
+> **Status:** The approval agent and its supporting modules are implemented. The supervisor/worker graph and AgentCore runtime entrypoint remain scaffolds.
 
 ## Technology Stack
 
@@ -19,23 +19,9 @@ Dependencies are declared in [pyproject.toml](pyproject.toml).
 
 ## Project Architecture
 
-The system follows a supervisor and worker-subgraph pattern:
+The current implementation is centered on a single approval agent under `src/agents/approval/`, with shared model, observability, tools, and utility modules under `src/`. The root graph and `app/main.py` are placeholders; supervisor, researcher, and executor agents are not present in the current checkout.
 
-- **LangGraph** owns orchestration: state schemas, supervisor routing, worker subgraphs, tools, and prompts.
-- **AgentCore** is a thin runtime wrapper (`BedrockAgentCoreApp`) and provides managed persistence and gateway services. Business logic does not belong in the entrypoint.
-- Each compiled graph must run locally with `langgraph dev` and in production with `agentcore deploy`, without code changes.
-
-```text
-AgentCore entrypoint (app/main.py)
-        │
-        ▼
-Root supervisor graph (src/graph.py)
-        │
-        ├── researcher subgraph (agents/researcher/)
-        └── executor subgraph   (agents/executor/)
-```
-
-The full specification is in [project-structure.md](.github/project/project-structure.md).
+The [project structure specification](.github/project/project-structure.md) documents the current layout and separately describes the target multi-agent architecture.
 
 ## Getting Started
 
@@ -78,39 +64,36 @@ Omit the question to use the default prompt. `uv sync` installs the modules unde
 
 ```text
 .
-├── app/                    # AgentCore runtime entrypoint (thin wrapper)
-├── agentcore/              # AgentCore CLI-managed configuration
-├── docs/                   # Sample data, approval settings, GDPR references, scan guides (see docs/README.md)
+├── .github/project/        # Project context, standards, and architecture guidance
+├── agentcore/              # AgentCore CLI scaffold
+├── app/main.py             # AgentCore entrypoint scaffold
+├── docs/                   # Configs, sample data, GDPR guides, harness docs, and scan instructions
 ├── src/
-│   ├── agents/             # One folder per agent: supervisor, researcher, executor, approval
-│   ├── tools/              # Local tools and MCP client loader
-│   ├── evals/              # Offline evaluation runner
-│   ├── config.py           # Pydantic Settings
-│   ├── llm.py              # Chat model factory
-│   ├── memory.py           # Checkpointer and store factory
-│   ├── observability.py    # Langfuse callback setup
-│   ├── graph.py            # Root supervisor graph
-│   └── state.py            # Global state schema
+│   ├── agents/approval/    # Approval agent, prompts, config state, and Pydantic types
+│   ├── evals/              # Evaluation runner
+│   ├── tools/              # Local tools and MCP client
+│   ├── utils/              # Shared utilities, including JSON file loading
+│   ├── config.py           # Application settings
+│   ├── graph.py            # Root graph scaffold
+│   ├── llm.py              # Model construction
+│   ├── memory.py           # Persistence helpers
+│   ├── observability.py    # Langfuse and tracing helpers
+│   └── state.py            # Shared state scaffold
 ├── tests/
-│   ├── unit/               # Offline, deterministic tests
-│   └── integration/        # Tests that call live services
+│   ├── unit/               # Approval agent and chat tests
+│   └── integration/        # Reserved for integration tests
 ├── ARCHITECTURE.md         # Pointer to the architecture specification
-├── .editorconfig           # Editor indentation rules (4 spaces)
-├── .githooks/              # Git hooks; pre-push runs Ruff checks (enable with `git config core.hooksPath .githooks`)
-├── .prettierrc.json        # Prettier settings for Markdown, JSON, and YAML
-├── .prettierignore         # Paths Prettier skips (vendored skills, lock files)
-├── main.py
-└── pyproject.toml
+├── main.py                 # Hello-world entrypoint scaffold
+├── pyproject.toml
+└── uv.lock
 ```
 
 ## Key Features
 
-- Supervisor-based routing across specialized worker agents.
-- Each agent is an isolated subgraph with its own state, nodes, and prompts.
-- Shared tools exposed over MCP through `langchain-mcp-adapters` or AgentCore Gateway.
-- Prompts stored in `prompts.md` files, not hardcoded in Python.
-- Observability with Langfuse.
-- Local development with LangGraph Studio (`langgraph dev`).
+- Approval-agent implementation with structured output.
+- Shared model construction and optional Langfuse tracing.
+- JSON prompts, local tools, and an MCP client loader.
+- A scaffold for future LangGraph orchestration and AgentCore deployment.
 
 ## Development Workflow
 
@@ -132,13 +115,13 @@ Omit the question to use the default prompt. `uv sync` installs the modules unde
 
 ## Testing
 
-Tests are split into three tiers under `tests/`:
+The current checkout contains approval-agent unit tests under `tests/unit/`; `tests/integration/` is reserved for future integration tests. No `tests/e2e/` directory exists yet. The broader test tiers below are the project targets:
 
 | Tier        | Location             | Scope                                                                 |
 | ----------- | -------------------- | --------------------------------------------------------------------- |
 | Unit        | `tests/unit/`        | Offline and deterministic. Uses fake chat models and `InMemorySaver`. |
 | Integration | `tests/integration/` | Live model, AgentCore HTTP, and observability checks.                 |
-| End-to-end  | `tests/e2e/`         | Multi-turn trajectories and evaluations.                              |
+| End-to-end  | `tests/e2e/`         | Planned multi-turn trajectories and evaluations.                      |
 
 The testing standard requires at least 70% coverage and unit tests for every new node, edge, tool, and AgentCore wrapper:
 

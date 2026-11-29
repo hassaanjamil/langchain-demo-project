@@ -1,8 +1,14 @@
 # Getting ready for harder claims
 
-From the head of claims operations, with our IT team.
+From the head of happening approvals management, outlining the vision for more robust and autonomous submitting happening data approvals, ensuring that the process scales efficiently and reduces manual intervention of admin staff, and setting the direction for the tools and workflows needed to achieve this goal.
 
 ## Where we're heading
+
+Human handlers are going to find it harder to manually review each and every submitted happening manually.
+From now on, the process will follow a more structured and automated workflow, where the agent takes the lead in organizing, reviewing, and deciding on low-risk happenings data (text content and images performing basic recognition and analysis tasks), while human handlers focus on the more complex and high-risk cases that require nuanced judgment and intervention.
+We want the agent to take on the bulk of the routine work, handling low-risk happenings efficiently and accurately, while human handlers are freed to concentrate on the complex, supervision-intensive, and high-risk cases that truly require their expertise and judgment.
+
+In the pilot phase (`.github/project/project-structure.md`),
 
 Our claims are going to get harder to decide. From now on, decisions follow the claims manual as well as the policy wording, and over the coming months we expect claims with more documents, more rules to weigh and more to look up. We want the UnderCover Agent to grow into that work: taking on longer jobs, working through them on its own, and dealing with problems without someone stepping in.
 

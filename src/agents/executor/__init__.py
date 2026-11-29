@@ -1,1 +1,0 @@
-"""Executor worker subgraph."""
