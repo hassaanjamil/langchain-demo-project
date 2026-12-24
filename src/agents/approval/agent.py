@@ -7,6 +7,7 @@ Run from the repository root:
 Traces are sent to Langfuse when LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY are set.
 """
 
+import sys
 from pathlib import Path
 
 from deepagents import create_deep_agent
@@ -25,8 +26,8 @@ from utils.file import load_data
 # SYSTEM_PROMPT = load_data(PROMPT_DIR / "system_prompt.json")
 
 PROMPTS_DIR = Path(__file__).parent / "prompts"
-SYSTEM_PROMPT = load_data(PROMPTS_DIR / "system_prompt.json")
-USER_PROMPT = load_data(PROMPTS_DIR / "user_prompt.json")
+SYSTEM_PROMPT = load_data(PROMPTS_DIR / "system_prompt.json")["content"]
+USER_PROMPT = load_data(PROMPTS_DIR / "user_prompt.json")["content"]
 
 
 # time_converter = {
@@ -74,7 +75,7 @@ def ask(question: str) -> str:
 
 if __name__ == "__main__":
     try:
-        # print(ask(" ".join(sys.argv[1:]) or USER_PROMPT))
-        print(PROMPTS_DIR / "system_prompt.txt")
+        print(ask(" ".join(sys.argv[1:]) or USER_PROMPT))
+        # print(PROMPTS_DIR / "system_prompt.txt")
     finally:
         shutdown_langfuse()

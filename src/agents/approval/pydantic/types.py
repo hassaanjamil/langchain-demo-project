@@ -1,5 +1,6 @@
 from datetime import date as Date
 from datetime import time as Time
+from enum import StrEnum
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -34,7 +35,7 @@ class DateResponseFormat(BaseModel):
 # APPROVAL AGENT TYPES
 
 
-class ResponseEnum:
+class ResponseEnum(StrEnum):
     """Enumeration of supported agent responses.
 
     Attributes:
