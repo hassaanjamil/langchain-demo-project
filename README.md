@@ -1,6 +1,6 @@
-# lh-be-ai
+# Langchain demo project
 
-Backend AI agents for the LH platform. The project builds a modular, multi-agent system with LangGraph, deployed to AWS Bedrock AgentCore and traced with Langfuse.
+Backend AI agents. The project builds a modular, multi-agent system with LangGraph, deployed to AWS Bedrock AgentCore and traced with Langfuse.
 
 > **Status:** The approval agent and its supporting modules are implemented. The supervisor/worker graph and AgentCore runtime entrypoint remain scaffolds.
 
