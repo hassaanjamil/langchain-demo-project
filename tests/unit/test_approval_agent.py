@@ -1,4 +1,5 @@
 import unittest
+from contextlib import contextmanager
 from datetime import date, time
 from unittest.mock import Mock, patch
 
@@ -38,6 +39,33 @@ class ApprovalAgentTests(unittest.TestCase):
             answer = agent.ask("What time is it?")
 
         self.assertEqual(answer, "Current time in UTC: November 26, 2026 04:50:11")
+
+    def test_ask_records_agent_trace_input_and_output(self):
+        fake_agent = Mock()
+        fake_agent.invoke.return_value = {
+            "structured_response": {
+                "date": date(2026, 11, 26),
+                "time": time(4, 50, 11),
+                "timezone": "UTC",
+            }
+        }
+        fake_observation = Mock()
+
+        @contextmanager
+        def fake_trace_agent_run(*args, **kwargs):
+            yield fake_observation
+
+        with (
+            patch.object(agent, "build_approval_agent", return_value=fake_agent),
+            patch.object(agent, "langfuse_callbacks", return_value=[]),
+            patch.object(agent, "trace_agent_run", side_effect=fake_trace_agent_run),
+        ):
+            answer = agent.ask("What time is it?")
+
+        self.assertEqual(answer, "Current time in UTC: November 26, 2026 04:50:11")
+        fake_observation.update.assert_called_once_with(
+            output="Current time in UTC: November 26, 2026 04:50:11"
+        )
 
     def test_ask_reports_missing_structured_response(self):
         fake_agent = Mock()

@@ -47,6 +47,7 @@ Copy [.env.template](.env.template) to `.env` and set:
 - `CLAUDE_API_KEY`, `CLAUDE_HAIKU_MODEL_ID` (for example `claude-haiku-5-5`), and `ANTHROPIC_API_URL` (for example `https://api.anthropic.com`) for the Claude Haiku model
 - `AWS_REGION`, and `USE_AGENTCORE_MEMORY` to switch between AgentCore and local memory
 - `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASE_URL` for Langfuse tracing (tracing is off when the keys are unset)
+- `LANGFUSE_TRACING_ENVIRONMENT` to label traces by environment (`development`, `staging`, or `production`)
 
 Never commit `.env`. The [.gitignore](.gitignore) excludes `.env*` except `.env.template`.
 
