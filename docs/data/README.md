@@ -11,18 +11,18 @@ Summary of the sample data in this directory, used to build and test the happeni
 
 ## Users
 
-| #   | Name            | Email                       | Email verified |
-| --- | --------------- | --------------------------- | -------------- |
-| 1   | Amara Okafor    | amara.okafor@example.com    | Yes            |
-| 2   | Lukas Brandt    | lukas.brandt@example.com    | Yes            |
-| 3   | Priya Raman     | priya.raman@example.com     | Yes            |
-| 4   | Mateo Rivera    | mateo.rivera@example.com    | Yes            |
-| 5   | Hannah Schmidt  | hannah.schmidt@example.com  | Yes            |
-| 6   | Kenji Tanaka    | kenji.tanaka@example.com    | Yes            |
-| 7   | Sofia Andersson | sofia.andersson@example.com | Yes            |
-| 8   | Daniel Mensah   | daniel.mensah@example.com   | Yes            |
-| 9   | Olivia Chen     | olivia.chen@example.com     | Yes            |
-| 10  | Samuel Nkosi    | samuel.nkosi@example.com    | No             |
+| #   | Name            | Email                         | Email verified |
+| --- | --------------- | ----------------------------- | -------------- |
+| 1   | Amara Okafor    | <amara.okafor@example.com>    | Yes            |
+| 2   | Lukas Brandt    | <lukas.brandt@example.com>    | Yes            |
+| 3   | Priya Raman     | <priya.raman@example.com>     | Yes            |
+| 4   | Mateo Rivera    | <mateo.rivera@example.com>    | Yes            |
+| 5   | Hannah Schmidt  | <hannah.schmidt@example.com>  | Yes            |
+| 6   | Kenji Tanaka    | <kenji.tanaka@example.com>    | Yes            |
+| 7   | Sofia Andersson | <sofia.andersson@example.com> | Yes            |
+| 8   | Daniel Mensah   | <daniel.mensah@example.com>   | Yes            |
+| 9   | Olivia Chen     | <olivia.chen@example.com>     | Yes            |
+| 10  | Samuel Nkosi    | <samuel.nkosi@example.com>    | No             |
 
 Users 1–9 create happenings. User 10 has an unverified email and creates none.
 
